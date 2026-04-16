@@ -47,13 +47,16 @@ RUN apt-get update && apt-get install -y \
     python3-colcon-common-extensions \
     && rm -rf /var/lib/apt/lists/*
 
-# Install Python tooling via pip
+# Python tooling
 RUN python3 -m pip install --break-system-packages \
     vcstool \
     rosdep
 
-# Initialize rosdep
+# rosdep init
 RUN rosdep init || true
+
+# Runtime dirs
+RUN mkdir -p /tmp/runtime-root && chmod 700 /tmp/runtime-root
 
 # Shell setup
 RUN echo "source /opt/ros/jazzy/setup.bash" >> /root/.bashrc
