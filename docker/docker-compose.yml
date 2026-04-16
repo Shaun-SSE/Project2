@@ -9,7 +9,4 @@ services:
       - ..:/workspaces/robot-localisation
     stdin_open: true
     tty: true
-    environment:
-      - DISPLAY=${DISPLAY}
-      - QT_X11_NO_MITSHM=1
     network_mode: bridge
