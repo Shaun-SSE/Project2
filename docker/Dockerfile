@@ -39,12 +39,14 @@ RUN wget https://packages.osrfoundation.org/gazebo.gpg -O /usr/share/keyrings/pk
     echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://packages.osrfoundation.org/gazebo/ubuntu-stable noble main" \
     > /etc/apt/sources.list.d/gazebo-stable.list
 
-# Install ROS 2 Jazzy + Gazebo Harmonic + colcon
+# Install ROS 2 Jazzy + Gazebo Harmonic + colcon + rosbridge
 RUN apt-get update && apt-get install -y \
     ros-jazzy-desktop \
     ros-jazzy-ros-gz \
     gz-harmonic \
     python3-colcon-common-extensions \
+    ros-jazzy-rosbridge-suite \
+    ros-jazzy-tf2-web-republisher \
     && rm -rf /var/lib/apt/lists/*
 
 # Python tooling
