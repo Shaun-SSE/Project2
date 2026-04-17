@@ -10,3 +10,5 @@ services:
     stdin_open: true
     tty: true
     network_mode: bridge
+    ports:
+      - "9090:9090"   # rosbridge WebSocket → Foxglove
