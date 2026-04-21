@@ -1,8 +1,6 @@
+cat >> .gitignore << 'EOF'
 build/
 install/
 log/
-.vscode/
-__pycache__/
-*.pyc
-data/results/
-data/bags/
+bags/**/*.mcap
+EOF
