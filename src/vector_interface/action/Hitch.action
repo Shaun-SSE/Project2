@@ -1,0 +1,6 @@
+float32 data
+---
+bool success
+float32 achieved
+---
+float32 actual

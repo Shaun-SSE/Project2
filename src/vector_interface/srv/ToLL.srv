@@ -1,0 +1,3 @@
+geometry_msgs/Pose map_pose
+---
+geographic_msgs/GeoPose geo_pose
