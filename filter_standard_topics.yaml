@@ -1,0 +1,11 @@
+output_bags:
+  - uri: data/rosbag/emmen_standard_only
+    storage_id: sqlite3
+    topics:
+      - /livox/lidar
+      - /livox/imu
+      - /fast_limo/odometry
+      - /fixposition/odometry_enu
+      - /tf
+      - /tf_static
+
