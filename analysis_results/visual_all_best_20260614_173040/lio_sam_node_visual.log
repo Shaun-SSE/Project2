@@ -1,0 +1,70 @@
+[INFO] [launch]: All log files can be found below /home/cedric/.ros/log/2026-06-14-17-54-28-720141-MSI-152017
+[INFO] [launch]: Default logging verbosity is set to INFO
+urdf_file_name : /home/cedric/proj2_ws/Project2/install/lio_sam/share/lio_sam/config/robot.urdf.xacro
+[INFO] [static_transform_publisher-1]: process started with pid [152036]
+[INFO] [static_transform_publisher-2]: process started with pid [152037]
+[INFO] [robot_state_publisher-3]: process started with pid [152038]
+[INFO] [lio_sam_imuPreintegration-4]: process started with pid [152039]
+[INFO] [lio_sam_imageProjection-5]: process started with pid [152040]
+[INFO] [lio_sam_featureExtraction-6]: process started with pid [152041]
+[INFO] [lio_sam_mapOptimization-7]: process started with pid [152042]
+[INFO] [rviz2-8]: process started with pid [152104]
+[static_transform_publisher-1] [WARN] [1781452468.888006756] []: Old-style arguments are deprecated; see --help for new-style arguments
+[static_transform_publisher-2] [WARN] [1781452468.885697863] []: Old-style arguments are deprecated; see --help for new-style arguments
+[static_transform_publisher-2] [INFO] [1781452468.920208052] [static_transform_publisher_jIaPRI1r6V4eStSM]: Spinning until stopped - publishing transform
+[static_transform_publisher-2] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-2] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-2] from 'base_link' to 'livox_lidar'
+[static_transform_publisher-1] [INFO] [1781452468.920322788] [static_transform_publisher_umantGvBM6PqioxV]: Spinning until stopped - publishing transform
+[static_transform_publisher-1] translation: ('0.000000', '0.000000', '0.000000')
+[static_transform_publisher-1] rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+[static_transform_publisher-1] from 'map' to 'odom'
+[lio_sam_featureExtraction-6] [INFO] [1781452468.922681265] [rclcpp]: [1;32m----> Feature Extraction Started.[0m
+[robot_state_publisher-3] [INFO] [1781452468.934163584] [robot_state_publisher]: Robot initialized
+[lio_sam_imuPreintegration-4] [WARN] [1781452468.937242805] [rcl.logging_rosout]: Publisher already registered for node name: 'lio_sam_imuPreintegration'. If this is due to multiple nodes with the same name then all logs for the logger named 'lio_sam_imuPreintegration' will go out over the existing publisher. As soon as any node with that name is destructed it will unregister the publisher, preventing any further logs for that name from being published on the rosout topic.
+[lio_sam_imageProjection-5] [INFO] [1781452468.943138491] [rclcpp]: [1;32m----> Image Projection Started.[0m
+[lio_sam_imuPreintegration-4] [INFO] [1781452468.954023090] [rclcpp]: [1;32m----> IMU Preintegration Started.[0m
+[lio_sam_mapOptimization-7] [INFO] [1781452469.019607604] [rclcpp]: [1;32m----> Map Optimization Started.[0m
+[lio_sam_mapOptimization-7] [WARN] [1781452469.020270264] [lio_sam_mapOptimization]: New subscription discovered on topic '/lio_sam/mapping/odometry', requesting incompatible QoS. No messages will be sent to it. Last incompatible policy: RELIABILITY_QOS_POLICY
+[rviz2-8] [INFO] [1781452469.207030420] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-8] [INFO] [1781452469.207240772] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[rviz2-8] [INFO] [1781452469.238563458] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-8] [INFO] [1781452469.309842541] [rviz2]: Subscribing to: /points
+[rviz2-8] 
+[rviz2-8] [INFO] [1781452469.311048779] [rviz2]: Subscribing to: /points
+[rviz2-8] 
+[rviz2-8] [INFO] [1781452469.311977916] [rviz2]: Subscribing to: /lio_sam/mapping/cloud_registered
+[rviz2-8] 
+[rviz2-8] [INFO] [1781452469.332014979] [rviz2]: Subscribing to: /points
+[rviz2-8] 
+[rviz2-8] [INFO] [1781452469.333059421] [rviz2]: Subscribing to: /lio_sam/mapping/cloud_registered
+[rviz2-8] 
+[lio_sam_imageProjection-5] [INFO] [1781452500.425511603] [lio_sam_imageProjection]: Waiting for IMU data ...
+[lio_sam_imageProjection-5] [INFO] [1781452500.427287967] [lio_sam_imageProjection]: Waiting for IMU data ...
+[lio_sam_imageProjection-5] [INFO] [1781452500.499611687] [lio_sam_imageProjection]: Waiting for IMU data ...
+[lio_sam_imageProjection-5] [INFO] [1781452500.599139364] [lio_sam_imageProjection]: Waiting for IMU data ...
+[lio_sam_mapOptimization-7] [WARN] [1781452794.532285883] [lio_sam_mapOptimization]: Not enough features! Only 1 edge and 380 planar features available.
+[lio_sam_mapOptimization-7] [WARN] [1781452804.931924321] [lio_sam_mapOptimization]: Not enough features! Only 2 edge and 447 planar features available.
+[lio_sam_mapOptimization-7] [WARN] [1781452809.633758490] [lio_sam_mapOptimization]: Not enough features! Only 2 edge and 501 planar features available.
+[lio_sam_mapOptimization-7] [WARN] [1781452814.632313058] [lio_sam_mapOptimization]: Not enough features! Only 2 edge and 372 planar features available.
+[lio_sam_mapOptimization-7] [WARN] [1781452814.837309909] [lio_sam_mapOptimization]: Not enough features! Only 2 edge and 394 planar features available.
+[lio_sam_mapOptimization-7] [WARN] [1781452819.033582700] [lio_sam_mapOptimization]: Not enough features! Only 2 edge and 734 planar features available.
+[lio_sam_mapOptimization-7] [WARN] [1781452879.538098229] [lio_sam_mapOptimization]: Not enough features! Only 2 edge and 321 planar features available.
+[lio_sam_mapOptimization-7] [WARN] [1781452908.944424666] [lio_sam_mapOptimization]: Not enough features! Only 2 edge and 371 planar features available.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[robot_state_publisher-3] [INFO] [1781452953.522212775] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rviz2-8] [INFO] [1781452953.522177060] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-1] [INFO] [1781452953.522234709] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lio_sam_imageProjection-5] [INFO] [1781452953.522221338] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lio_sam_mapOptimization-7] [INFO] [1781452953.522300546] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lio_sam_featureExtraction-6] [INFO] [1781452953.522321200] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[lio_sam_imuPreintegration-4] [INFO] [1781452953.522507435] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[static_transform_publisher-2] [INFO] [1781452953.522578079] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [static_transform_publisher-2]: process has finished cleanly [pid 152037]
+[INFO] [static_transform_publisher-1]: process has finished cleanly [pid 152036]
+[INFO] [lio_sam_featureExtraction-6]: process has finished cleanly [pid 152041]
+[INFO] [lio_sam_imageProjection-5]: process has finished cleanly [pid 152040]
+[INFO] [robot_state_publisher-3]: process has finished cleanly [pid 152038]
+[INFO] [lio_sam_imuPreintegration-4]: process has finished cleanly [pid 152039]
+[INFO] [lio_sam_mapOptimization-7]: process has finished cleanly [pid 152042]
+[INFO] [rviz2-8]: process has finished cleanly [pid 152104]

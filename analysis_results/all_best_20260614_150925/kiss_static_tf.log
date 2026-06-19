@@ -1,0 +1,6 @@
+[WARN] [1781443496.537503516] []: Old-style arguments are deprecated; see --help for new-style arguments
+[INFO] [1781443496.552625450] [static_transform_publisher_YTE2YowjZ0loyjUC]: Spinning until stopped - publishing transform
+translation: ('0.000000', '0.000000', '0.000000')
+rotation: ('0.000000', '0.000000', '0.000000', '1.000000')
+from 'base_link' to 'livox_lidar'
+[INFO] [1781443956.244863194] [rclcpp]: signal_handler(SIGINT/SIGTERM)

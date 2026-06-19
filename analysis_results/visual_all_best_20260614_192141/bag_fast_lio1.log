@@ -1,0 +1,16 @@
+[INFO] [1781457713.038205304] [bag_republisher]: Republishing /fast_limo/odometry [nav_msgs/msg/Odometry]
+[INFO] [1781457713.039752060] [bag_republisher]: Republishing /fixposition/odometry_enu [nav_msgs/msg/Odometry]
+[INFO] [1781457713.040512504] [bag_republisher]: Republishing /vector_robot_controller/odom [nav_msgs/msg/Odometry]
+[INFO] [1781457748.811359540] [bag_republisher]: Published 10000 messages
+[INFO] [1781457784.970596640] [bag_republisher]: Published 20000 messages
+[INFO] [1781457821.290694273] [bag_republisher]: Published 30000 messages
+[INFO] [1781457857.719688607] [bag_republisher]: Published 40000 messages
+[INFO] [1781457894.470762876] [bag_republisher]: Published 50000 messages
+[INFO] [1781457932.007526160] [bag_republisher]: Published 60000 messages
+[INFO] [1781457970.013116019] [bag_republisher]: Published 70000 messages
+[INFO] [1781458008.409527429] [bag_republisher]: Published 80000 messages
+[INFO] [1781458046.580850898] [bag_republisher]: Published 90000 messages
+[INFO] [1781458084.756570040] [bag_republisher]: Published 100000 messages
+[INFO] [1781458124.008959350] [bag_republisher]: Published 110000 messages
+[INFO] [1781458161.096308855] [bag_republisher]: Published 120000 messages
+[INFO] [1781458162.956252957] [bag_republisher]: Finished pass. Published 120504 messages.

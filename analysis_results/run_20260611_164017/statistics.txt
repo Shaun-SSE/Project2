@@ -1,0 +1,43 @@
+Localization Analysis Report
+============================
+
+Reference trajectory: /fixposition/odometry_enu
+Compared estimators: /fast_limo/odometry and /lio_sam/mapping/odometry
+
+Important note:
+The reference trajectory is a Fixposition fused GNSS/INS odometry output, not raw GPS. The confidence score for FAST-LIO and LIO-SAM is externally estimated from agreement with this reference, because these estimator topics do not publish full pose covariance.
+
+FAST-LIO
+--------
+Matched samples: 82947
+Duration: 447.43 s
+Distance traveled: 200.88 m
+2D RMSE: 0.2383 m
+3D RMSE: 0.9510 m
+2D MAE: 0.1873 m
+2D median error: 0.1452 m
+2D 95th percentile error: 0.5254 m
+2D max error: 0.5735 m
+Yaw RMSE: 173.3704 deg
+Mean confidence: 0.7334
+Minimum confidence: 0.0720
+RMSE as percentage of travelled distance: 0.1186%
+Mean time sync difference: 0.0128 s
+
+LIO-SAM
+-------
+Matched samples: 2041
+Duration: 447.07 s
+Distance traveled: 199.67 m
+2D RMSE: 1.5476 m
+3D RMSE: 1.5987 m
+2D MAE: 1.2074 m
+2D median error: 0.9288 m
+2D 95th percentile error: 3.1996 m
+2D max error: 3.4452 m
+Yaw RMSE: 169.9002 deg
+Mean confidence: 0.1931
+Minimum confidence: 0.0000
+RMSE as percentage of travelled distance: 0.7751%
+Mean time sync difference: 0.0108 s
+

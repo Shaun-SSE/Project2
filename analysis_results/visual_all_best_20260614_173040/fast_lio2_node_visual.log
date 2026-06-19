@@ -1,0 +1,37 @@
+[INFO] [launch]: All log files can be found below /home/cedric/.ros/log/2026-06-14-17-38-32-546577-MSI-146966
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [fastlio_mapping-1]: process started with pid [146987]
+[INFO] [env-2]: process started with pid [146988]
+[fastlio_mapping-1] [INFO] [1781451512.868525621] [laser_mapping]: p_pre->lidar_type 4
+[fastlio_mapping-1] Multi thread started 
+[fastlio_mapping-1] ~~~~/home/cedric/proj2_ws/Project2/src/FAST_LIO_ROS2/ file opened
+[fastlio_mapping-1] [INFO] [1781451512.887802657] [laser_mapping]: Node init finished.
+[env-2] [INFO] [1781451513.174870601] [rviz2]: Stereo is NOT SUPPORTED
+[env-2] [INFO] [1781451513.174970364] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[env-2] [INFO] [1781451513.221420353] [rviz2]: Stereo is NOT SUPPORTED
+[env-2] [INFO] [1781451513.379775269] [rviz]: Subscribing to: /points
+[env-2] 
+[env-2] [INFO] [1781451513.380688121] [rviz]: Subscribing to: /points
+[env-2] 
+[env-2] [INFO] [1781451513.381298790] [rviz]: Subscribing to: /fast_lio2/cloud_registered
+[env-2] 
+[env-2] [INFO] [1781451513.397570913] [rviz]: Subscribing to: /points
+[env-2] 
+[env-2] [INFO] [1781451513.398194589] [rviz]: Subscribing to: /fast_lio2/cloud_registered
+[env-2] 
+[fastlio_mapping-1] [WARN] [1781451533.076679007] [laser_mapping]: No point, skip this scan!
+[fastlio_mapping-1] 
+[fastlio_mapping-1] [WARN] [1781451533.086687029] [laser_mapping]: No point, skip this scan!
+[fastlio_mapping-1] 
+[fastlio_mapping-1] [WARN] [1781451533.096720313] [laser_mapping]: No point, skip this scan!
+[fastlio_mapping-1] 
+[fastlio_mapping-1] IMU Initial Done
+[fastlio_mapping-1] [WARN] [1781451533.136973964] [laser_mapping]: No point, skip this scan!
+[fastlio_mapping-1] 
+[fastlio_mapping-1] [INFO] [1781451533.259859243] [laser_mapping]: Initialize the map kdtree
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[fastlio_mapping-1] catch sig %d2
+[env-2] [INFO] [1781451986.144353356] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[fastlio_mapping-1] Rebuild thread terminated normally
+[INFO] [fastlio_mapping-1]: process has finished cleanly [pid 146987]
+[INFO] [env-2]: process has finished cleanly [pid 146988]

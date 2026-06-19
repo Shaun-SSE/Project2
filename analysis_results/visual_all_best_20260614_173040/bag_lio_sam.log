@@ -1,0 +1,17 @@
+[INFO] [1781452500.406686238] [bag_republisher]: Republishing /fixposition/odometry_enu [nav_msgs/msg/Odometry]
+[INFO] [1781452500.409883194] [bag_republisher]: Republishing /livox/lidar [sensor_msgs/msg/PointCloud2]
+[INFO] [1781452500.410906570] [bag_republisher]: Republishing /vector_robot_controller/odom [nav_msgs/msg/Odometry]
+[INFO] [1781452500.412415466] [bag_republisher]: Republishing /livox/imu [sensor_msgs/msg/Imu]
+[INFO] [1781452534.916312136] [bag_republisher]: Published 10000 messages
+[INFO] [1781452569.640854597] [bag_republisher]: Published 20000 messages
+[INFO] [1781452604.613342606] [bag_republisher]: Published 30000 messages
+[INFO] [1781452639.440087585] [bag_republisher]: Published 40000 messages
+[INFO] [1781452674.483607966] [bag_republisher]: Published 50000 messages
+[INFO] [1781452709.704419581] [bag_republisher]: Published 60000 messages
+[INFO] [1781452744.984123987] [bag_republisher]: Published 70000 messages
+[INFO] [1781452780.293817630] [bag_republisher]: Published 80000 messages
+[INFO] [1781452816.428370384] [bag_republisher]: Published 90000 messages
+[INFO] [1781452851.220388864] [bag_republisher]: Published 100000 messages
+[INFO] [1781452886.531274532] [bag_republisher]: Published 110000 messages
+[INFO] [1781452921.907139095] [bag_republisher]: Published 120000 messages
+[INFO] [1781452950.328295141] [bag_republisher]: Finished pass. Published 128096 messages.

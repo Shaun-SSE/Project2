@@ -1,0 +1,34 @@
+Localization Analysis Report
+============================
+
+Reference trajectory: /fixposition/odometry_enu
+Compared estimators: /fast_limo/odometry and /lio_sam/mapping/odometry
+
+Important note:
+The reference trajectory is a Fixposition fused GNSS/INS odometry output, not raw GPS. The confidence score for FAST-LIO and LIO-SAM is externally estimated from agreement with this reference, because these estimator topics do not publish full pose covariance.
+
+LIO-SAM
+-------
+Matched samples: 1275
+Duration: 447.50 s
+Distance traveled: 199.52 m
+
+RAW trajectory error (before alignment)
+RAW 2D RMSE: 252.8594 m
+RAW 2D MAE: 250.6085 m
+RAW 2D P95: 312.3618 m
+RAW 2D Max Error: 319.9312 m
+
+Aligned trajectory error (after Umeyama alignment)
+2D RMSE: 0.2587 m
+3D RMSE: 0.3689 m
+2D MAE: 0.2059 m
+2D median error: 0.1746 m
+2D 95th percentile error: 0.5536 m
+2D max error: 0.6126 m
+Yaw RMSE: 170.5114 deg
+Mean confidence: 0.6997
+Minimum confidence: 0.0497
+RMSE as percentage of travelled distance: 0.1297%
+Mean time sync difference: 0.0005 s
+

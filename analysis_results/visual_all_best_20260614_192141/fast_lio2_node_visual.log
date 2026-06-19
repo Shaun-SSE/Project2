@@ -1,0 +1,31 @@
+[INFO] [launch]: All log files can be found below /home/cedric/.ros/log/2026-06-14-19-29-33-636488-MSI-183168
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [fastlio_mapping-1]: process started with pid [183186]
+[INFO] [env-2]: process started with pid [183187]
+[fastlio_mapping-1] [INFO] [1781458173.954538859] [laser_mapping]: p_pre->lidar_type 4
+[fastlio_mapping-1] Multi thread started 
+[fastlio_mapping-1] ~~~~/home/cedric/proj2_ws/Project2/src/FAST_LIO_ROS2/ file opened
+[fastlio_mapping-1] [INFO] [1781458173.972973874] [laser_mapping]: Node init finished.
+[env-2] [INFO] [1781458174.278627193] [rviz2]: Stereo is NOT SUPPORTED
+[env-2] [INFO] [1781458174.278722081] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[env-2] [INFO] [1781458174.340333846] [rviz2]: Stereo is NOT SUPPORTED
+[env-2] [INFO] [1781458174.449073183] [rviz]: Subscribing to: /points
+[env-2] 
+[env-2] [INFO] [1781458174.450228959] [rviz]: Subscribing to: /points
+[env-2] 
+[env-2] [INFO] [1781458174.450885654] [rviz]: Subscribing to: /fast_lio2/cloud_registered
+[env-2] 
+[env-2] [INFO] [1781458174.470434515] [rviz]: Subscribing to: /points
+[env-2] 
+[env-2] [INFO] [1781458174.471116647] [rviz]: Subscribing to: /fast_lio2/cloud_registered
+[env-2] 
+[fastlio_mapping-1] IMU Initial Done
+[fastlio_mapping-1] [WARN] [1781458196.442076141] [laser_mapping]: No point, skip this scan!
+[fastlio_mapping-1] 
+[fastlio_mapping-1] [INFO] [1781458196.554940198] [laser_mapping]: Initialize the map kdtree
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[fastlio_mapping-1] catch sig %d2
+[env-2] [INFO] [1781458647.102772931] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[fastlio_mapping-1] Rebuild thread terminated normally
+[INFO] [fastlio_mapping-1]: process has finished cleanly [pid 183186]
+[INFO] [env-2]: process has finished cleanly [pid 183187]

@@ -1,0 +1,15 @@
+metric,value,name,count,percentage
+fusion_status,4,VIO_GNSS,9081,100.0
+imu_bias_status,1,CONVERGED,9081,100.0
+gnss1_status,5,S3D,899,9.899790771941417
+gnss1_status,7,RTK_FLOAT,2404,26.472855412399515
+gnss1_status,8,RTK_FIXED,5778,63.62735381565907
+gnss2_status,5,S3D,1818,20.01982160555005
+gnss2_status,7,RTK_FLOAT,1484,16.34181257570752
+gnss2_status,8,RTK_FIXED,5779,63.63836581874243
+wheelspeed_status,1,ONE_OR_MORE_CONVERGED,9081,100.0
+covariance_sigma,,sigma_xy_min_m,,0.025495097567963924
+covariance_sigma,,sigma_xy_mean_m,,0.5298017828627962
+covariance_sigma,,sigma_xy_median_m,,0.05108815909777921
+covariance_sigma,,sigma_xy_p95_m,,1.715474278286255
+covariance_sigma,,sigma_xy_max_m,,1.7826328842473427

@@ -1,0 +1,82 @@
+Localization Analysis Report
+============================
+
+Reference trajectory: /fixposition/odometry_enu
+
+Important note: Fixposition is a fused GNSS/INS odometry output, not raw GPS. Confidence is externally estimated from agreement with Fixposition.
+
+KISS-ICP
+--------
+Matched samples: 2522
+Duration: 450.08 s
+Distance traveled: 199.84 m
+RAW 2D RMSE: 252.6186 m
+2D RMSE: 0.1935 m
+3D RMSE: 0.2556 m
+2D MAE: 0.1631 m
+2D P95: 0.4196 m
+2D max: 0.4790 m
+Yaw RMSE: 2.1411 deg
+Mean confidence: 0.7890
+Mean time sync difference: 0.0005 s
+
+FAST-LIO2_live
+--------------
+Matched samples: 3255
+Duration: 447.25 s
+Distance traveled: 199.92 m
+RAW 2D RMSE: 253.6588 m
+2D RMSE: 0.1945 m
+3D RMSE: 0.4215 m
+2D MAE: 0.1657 m
+2D P95: 0.3806 m
+2D max: 0.5363 m
+Yaw RMSE: 2.1896 deg
+Mean confidence: 0.7793
+Mean time sync difference: 0.0077 s
+
+FAST-LIO1_bag
+-------------
+Matched samples: 64899
+Duration: 447.75 s
+Distance traveled: 200.82 m
+RAW 2D RMSE: 254.6559 m
+2D RMSE: 0.2360 m
+3D RMSE: 0.9414 m
+2D MAE: 0.1837 m
+2D P95: 0.5280 m
+2D max: 0.5763 m
+Yaw RMSE: 2.0910 deg
+Mean confidence: 0.7399
+Mean time sync difference: 0.0079 s
+
+LIO-SAM
+-------
+Matched samples: 1278
+Duration: 449.20 s
+Distance traveled: 199.51 m
+RAW 2D RMSE: 251.9632 m
+2D RMSE: 0.2537 m
+3D RMSE: 0.3029 m
+2D MAE: 0.1983 m
+2D P95: 0.5440 m
+2D max: 0.6498 m
+Yaw RMSE: 2.1261 deg
+Mean confidence: 0.7119
+Mean time sync difference: 0.0005 s
+
+Wheel_odom
+----------
+Matched samples: 16791
+Duration: 450.08 s
+Distance traveled: 201.17 m
+RAW 2D RMSE: 233.0619 m
+2D RMSE: 22.8185 m
+3D RMSE: 22.8203 m
+2D MAE: 17.9810 m
+2D P95: 47.6386 m
+2D max: 49.5021 m
+Yaw RMSE: 37.9625 deg
+Mean confidence: 0.0000
+Mean time sync difference: 0.0080 s
+

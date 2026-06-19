@@ -1,0 +1,34 @@
+FAST-LIO,
+Metric,Value
+Matched samples,85090
+Duration [s],409.875
+Distance [m],210.13249640079096
+2D RMSE [m],0.23629237579197426
+3D RMSE [m],0.939897298123804
+2D MAE [m],0.18446697745666227
+2D median error [m],0.137371797245119
+2D 95th percentile error [m],0.5275474294697448
+2D max error [m],0.5761308869246725
+Yaw RMSE [deg],173.3525293442113
+Mean confidence,0.7391328607636212
+Minimum confidence,0.07026971349778861
+RMSE / distance [%],0.1124492307659487
+Mean time sync diff [s],0.012776861721486683
+
+LIO-SAM,
+Metric,Value
+Matched samples,1167
+Duration [s],408.47500014305115
+Distance [m],198.88385716685792
+2D RMSE [m],32.18708112120278
+3D RMSE [m],32.18734471763381
+2D MAE [m],27.3365243946769
+2D median error [m],23.66778286805258
+2D 95th percentile error [m],72.01599222241622
+2D max error [m],73.40459840601667
+Yaw RMSE [deg],136.0305265003315
+Mean confidence,7.718033222488541e-07
+Minimum confidence,0.0
+RMSE / distance [%],16.1838580464571
+Mean time sync diff [s],0.010759384282756893
+

@@ -1,0 +1,34 @@
+Localization Analysis Report
+============================
+
+Reference trajectory: /fixposition/odometry_enu
+Compared estimators: /fast_limo/odometry and /lio_sam/mapping/odometry
+
+Important note:
+The reference trajectory is a Fixposition fused GNSS/INS odometry output, not raw GPS. The confidence score for KISS-ICP and LIO-SAM is externally estimated from agreement with this reference, because these estimator topics do not publish full pose covariance.
+
+KISS-ICP
+--------
+Matched samples: 2493
+Duration: 448.30 s
+Distance traveled: 199.84 m
+
+RAW trajectory error (before alignment)
+RAW 2D RMSE: 252.8468 m
+RAW 2D MAE: 250.5479 m
+RAW 2D P95: 312.6390 m
+RAW 2D Max Error: 320.7568 m
+
+Aligned trajectory error (after Umeyama alignment)
+2D RMSE: 0.1934 m
+3D RMSE: 0.2509 m
+2D MAE: 0.1639 m
+2D median error: 0.1315 m
+2D 95th percentile error: 0.4162 m
+2D max error: 0.4806 m
+Yaw RMSE: 170.9218 deg
+Mean confidence: 0.7879
+Minimum confidence: 0.1576
+RMSE as percentage of travelled distance: 0.0968%
+Mean time sync difference: 0.0005 s
+

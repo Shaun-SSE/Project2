@@ -1,0 +1,25 @@
+[INFO] [launch]: All log files can be found below /home/cedric/.ros/log/2026-06-14-15-24-56-597448-MSI-109218
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [kiss_icp_node-1]: process started with pid [109289]
+[kiss_icp_node-1] [INFO] [1781443496.681034705] [kiss_icp_node]: Initializing parameters
+[kiss_icp_node-1] [INFO] [1781443496.681122641] [kiss_icp_node]: 	Base frame: base_link
+[kiss_icp_node-1] [INFO] [1781443496.681133746] [kiss_icp_node]: 	LiDAR odometry frame: map
+[kiss_icp_node-1] [INFO] [1781443496.681141493] [kiss_icp_node]: 	Publish odometry transform: 1
+[kiss_icp_node-1] [INFO] [1781443496.681149484] [kiss_icp_node]: 	Invert odometry transform: 0
+[kiss_icp_node-1] [INFO] [1781443496.681155615] [kiss_icp_node]: 	Publish debug clouds: 0
+[kiss_icp_node-1] [INFO] [1781443496.681161702] [kiss_icp_node]: 	Position covariance: 0.10
+[kiss_icp_node-1] [INFO] [1781443496.681169889] [kiss_icp_node]: 	Orientation covariance: 0.10
+[kiss_icp_node-1] [INFO] [1781443496.681175542] [kiss_icp_node]: 	Max range: 100.00
+[kiss_icp_node-1] [INFO] [1781443496.681183706] [kiss_icp_node]: 	Min range: 0.10
+[kiss_icp_node-1] [INFO] [1781443496.681189609] [kiss_icp_node]: 	Deskew: 0
+[kiss_icp_node-1] [INFO] [1781443496.681195496] [kiss_icp_node]: 	Voxel size: 1.00
+[kiss_icp_node-1] [INFO] [1781443496.681202179] [kiss_icp_node]: 	Max points per voxel: 20
+[kiss_icp_node-1] [INFO] [1781443496.681208516] [kiss_icp_node]: 	Initial threshold: 1.50
+[kiss_icp_node-1] [INFO] [1781443496.681216650] [kiss_icp_node]: 	Min motion threshold: 0.10
+[kiss_icp_node-1] [INFO] [1781443496.681223148] [kiss_icp_node]: 	Max number of iterations: 500
+[kiss_icp_node-1] [INFO] [1781443496.681229316] [kiss_icp_node]: 	Convergence criterion: 0.00
+[kiss_icp_node-1] [INFO] [1781443496.681235599] [kiss_icp_node]: 	Max number of threads: 0
+[kiss_icp_node-1] [INFO] [1781443496.690057079] [kiss_icp_node]: KISS-ICP ROS 2 odometry node initialized
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[kiss_icp_node-1] [INFO] [1781443956.079377387] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [kiss_icp_node-1]: process has finished cleanly [pid 109289]

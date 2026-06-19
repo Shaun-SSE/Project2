@@ -1,0 +1,41 @@
+[INFO] [launch]: All log files can be found below /home/cedric/.ros/log/2026-06-14-19-37-35-642412-MSI-185849
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [kiss_icp_node-1]: process started with pid [185867]
+[INFO] [env-2]: process started with pid [185868]
+[kiss_icp_node-1] [INFO] [1781458655.721880846] [kiss_icp_node]: Initializing parameters
+[kiss_icp_node-1] [INFO] [1781458655.721972797] [kiss_icp_node]: 	Base frame: base_link
+[kiss_icp_node-1] [INFO] [1781458655.721983447] [kiss_icp_node]: 	LiDAR odometry frame: map
+[kiss_icp_node-1] [INFO] [1781458655.721990707] [kiss_icp_node]: 	Publish odometry transform: 1
+[kiss_icp_node-1] [INFO] [1781458655.721998102] [kiss_icp_node]: 	Invert odometry transform: 0
+[kiss_icp_node-1] [INFO] [1781458655.722003720] [kiss_icp_node]: 	Publish debug clouds: 1
+[kiss_icp_node-1] [INFO] [1781458655.722009524] [kiss_icp_node]: 	Position covariance: 0.10
+[kiss_icp_node-1] [INFO] [1781458655.722017278] [kiss_icp_node]: 	Orientation covariance: 0.10
+[kiss_icp_node-1] [INFO] [1781458655.722022829] [kiss_icp_node]: 	Max range: 100.00
+[kiss_icp_node-1] [INFO] [1781458655.722030708] [kiss_icp_node]: 	Min range: 0.10
+[kiss_icp_node-1] [INFO] [1781458655.722036046] [kiss_icp_node]: 	Deskew: 0
+[kiss_icp_node-1] [INFO] [1781458655.722041636] [kiss_icp_node]: 	Voxel size: 1.00
+[kiss_icp_node-1] [INFO] [1781458655.722048321] [kiss_icp_node]: 	Max points per voxel: 20
+[kiss_icp_node-1] [INFO] [1781458655.722054396] [kiss_icp_node]: 	Initial threshold: 1.50
+[kiss_icp_node-1] [INFO] [1781458655.722062011] [kiss_icp_node]: 	Min motion threshold: 0.10
+[kiss_icp_node-1] [INFO] [1781458655.722068183] [kiss_icp_node]: 	Max number of iterations: 500
+[kiss_icp_node-1] [INFO] [1781458655.722073652] [kiss_icp_node]: 	Convergence criterion: 0.00
+[kiss_icp_node-1] [INFO] [1781458655.722079287] [kiss_icp_node]: 	Max number of threads: 0
+[kiss_icp_node-1] [INFO] [1781458655.732548080] [kiss_icp_node]: KISS-ICP ROS 2 odometry node initialized
+[env-2] [INFO] [1781458655.844795710] [rviz2]: Stereo is NOT SUPPORTED
+[env-2] [INFO] [1781458655.844893504] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[env-2] [INFO] [1781458655.869220002] [rviz2]: Stereo is NOT SUPPORTED
+[env-2] [INFO] [1781458655.915009399] [rviz]: Subscribing to: /kiss/frame
+[env-2] 
+[env-2] [INFO] [1781458655.917546730] [rviz]: Subscribing to: /points
+[env-2] 
+[env-2] [INFO] [1781458655.918146608] [rviz]: Subscribing to: /points
+[env-2] 
+[env-2] [INFO] [1781458655.927419034] [rviz]: Subscribing to: /kiss/frame
+[env-2] 
+[env-2] [INFO] [1781458655.928397313] [rviz]: Subscribing to: /points
+[env-2] 
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[env-2] [INFO] [1781459122.474628286] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[kiss_icp_node-1] [INFO] [1781459122.474652453] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [kiss_icp_node-1]: process has finished cleanly [pid 185867]
+[INFO] [env-2]: process has finished cleanly [pid 185868]

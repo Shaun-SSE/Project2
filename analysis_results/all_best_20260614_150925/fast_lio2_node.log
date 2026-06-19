@@ -1,0 +1,21 @@
+[INFO] [launch]: All log files can be found below /home/cedric/.ros/log/2026-06-14-15-17-10-465976-MSI-106617
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [fastlio_mapping-1]: process started with pid [106635]
+[fastlio_mapping-1] [INFO] [1781443030.752485591] [laser_mapping]: p_pre->lidar_type 4
+[fastlio_mapping-1] Multi thread started 
+[fastlio_mapping-1] ~~~~/home/cedric/proj2_ws/Project2/src/FAST_LIO_ROS2/ file opened
+[fastlio_mapping-1] [INFO] [1781443030.770110841] [laser_mapping]: Node init finished.
+[fastlio_mapping-1] [WARN] [1781443041.409166120] [laser_mapping]: No point, skip this scan!
+[fastlio_mapping-1] 
+[fastlio_mapping-1] [WARN] [1781443041.419147750] [laser_mapping]: No point, skip this scan!
+[fastlio_mapping-1] 
+[fastlio_mapping-1] [WARN] [1781443041.429131621] [laser_mapping]: No point, skip this scan!
+[fastlio_mapping-1] 
+[fastlio_mapping-1] IMU Initial Done
+[fastlio_mapping-1] [WARN] [1781443041.469278540] [laser_mapping]: No point, skip this scan!
+[fastlio_mapping-1] 
+[fastlio_mapping-1] [INFO] [1781443041.523493280] [laser_mapping]: Initialize the map kdtree
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[fastlio_mapping-1] catch sig %d2
+[fastlio_mapping-1] Rebuild thread terminated normally
+[INFO] [fastlio_mapping-1]: process has finished cleanly [pid 106635]
