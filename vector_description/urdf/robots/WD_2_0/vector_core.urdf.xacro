@@ -1,0 +1,165 @@
+<?xml version="1.0" ?>
+<robot name="Vector_Robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- Shared macros -->
+  <xacro:include filename="$(find vector_description)/urdf/robots/common/front_wheels.urdf.xacro" />
+  <xacro:include filename="$(find vector_description)/urdf/robots/common/hitch_system.urdf.xacro" />
+  <xacro:include filename="$(find vector_description)/urdf/robots/common/antenna_system.urdf.xacro" />
+  <xacro:include filename="$(find vector_description)/urdf/robots/common/rear_suspension.urdf.xacro" />
+  <xacro:include filename="$(find vector_description)/urdf/robots/common/diff_drive_plugin.urdf.xacro" />
+  <xacro:include filename="$(find vector_description)/urdf/robots/common/charging_pad.urdf.xacro" />
+
+  <!-- Overall robot mesurements-->
+  <xacro:property name="wheel_rad" value=".22"/>
+  <xacro:property name="rear_wheel_rad" value="0.1725"/>
+  <xacro:property name="wheel_y_offset" value="0.44"/>
+  <xacro:property name="wheel_separation" value="0.909"/>
+  <xacro:property name="height" value="0.073"/>
+
+  <!-- Base Link Origin (Based on midpoint body)-->
+  <xacro:property name="base_link_x" value="-0.45372358367578763"/>
+  <xacro:property name="base_link_y" value="-0.03702464276545932"/>
+  <xacro:property name="base_link_z" value="0.3088969740425737"/>
+
+  <!-- Hitch properties -->
+  <xacro:property name="left_arm_attachment_joint_x" value="0.285"/>
+  <xacro:property name="left_arm_attachment_joint_y" value="0.0"/>
+  <xacro:property name="left_arm_attachment_joint_z" value="0.02"/> <!-- Note: Visual estimated value-->
+
+  <xacro:property name="right_arm_attachment_joint_x" value="0.285"/>
+  <xacro:property name="right_arm_attachment_joint_y" value="0.0"/>
+  <xacro:property name="right_arm_attachment_joint_z" value="0.02"/> <!-- Note: Visual estimated value-->
+
+  <xacro:property name="left_hitch_joint_x" value="0.139"/>
+  <xacro:property name="left_hitch_joint_y" value="${0.180+0.006}"/>
+  <xacro:property name="left_hitch_joint_z" value="0.198"/>
+
+  <xacro:property name="right_hitch_joint_x" value="0.139"/>
+  <xacro:property name="right_hitch_joint_y" value="${-0.180+0.006}"/>
+  <xacro:property name="right_hitch_joint_z" value="0.198"/>
+  
+  <xacro:property name="hitch_joint_x" value="${0.285}"/>
+  <xacro:property name="hitch_joint_y" value="0.0"/>
+  <xacro:property name="hitch_joint_z" value="0.0"/>
+
+  <xacro:property name="hitch_joint_rotator_x" value="0.130"/>
+  <xacro:property name="hitch_joint_rotator_y" value="0.0"/>
+  <xacro:property name="hitch_joint_rotator_z" value="0.17"/>
+
+  <!-- Charging pad properties -->
+  <xacro:property name="charging_pad_joint_x" value="-0.26"/>
+  <xacro:property name="charging_pad_joint_y" value="0.0"/>
+  <xacro:property name="charging_pad_joint_z" value="0.075"/>
+
+  <!-- Rear suspension properties -->
+  <xacro:property name="back_left_suspension_joint_x" value="-1.187513"/>
+  <xacro:property name="back_left_suspension_joint_y" value="0.477"/>
+  <xacro:property name="back_left_suspension_joint_z" value="0.3675"/>
+
+  <xacro:property name="back_right_suspension_joint_x" value="-1.187513"/>
+  <xacro:property name="back_right_suspension_joint_y" value="-0.477"/>
+  <xacro:property name="back_right_suspension_joint_z" value="0.3675"/>
+
+  <xacro:property name="back_left_support_x" value="-0.05143939823516064"/>
+  <xacro:property name="back_left_support_y" value="0.0"/>
+  <xacro:property name="back_left_support_z" value="-0.11810860442537757"/>
+
+  <xacro:property name="back_right_support_x" value="-0.051439398234123246"/>
+  <xacro:property name="back_right_support_y" value="0.0"/>
+  <xacro:property name="back_right_support_z" value="-0.11810860442536969"/>
+
+  <xacro:property name="back_right_wheel_joint_x" value="-0.12"/>
+  <xacro:property name="back_right_wheel_joint_y" value="-0.0025"/>
+  <xacro:property name="back_right_wheel_joint_z" value="-0.195"/>
+
+  <xacro:property name="back_left_wheel_joint_x" value="-0.12"/>
+  <xacro:property name="back_left_wheel_joint_y" value="-0.0025"/>
+  <xacro:property name="back_left_wheel_joint_z" value="-0.195"/>
+
+  <!-- Antenna properties -->
+  <xacro:property name="base_antenna_joint_x" value="-1.166"/>
+  <xacro:property name="base_antenna_joint_y" value="0.50"/>
+  <xacro:property name="base_antenna_joint_z" value="0.54"/>
+
+  <xacro:property name="rover_antenna_joint_x" value="-1.166"/>
+  <xacro:property name="rover_antenna_joint_y" value="-0.50"/>
+  <xacro:property name="rover_antenna_joint_z" value="0.54"/>
+
+  <!-- ==================== LINKS ==================== -->
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="${base_link_x} ${base_link_y} ${base_link_z}" rpy="0 0 0"/>
+      <mass value="204.25675001255215"/>
+      <inertia ixx="22.674617" iyy="41.955817" izz="56.394245" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0.073" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find vector_description)/meshes/robots/WD_2_0/base_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="green"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.073" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="file://$(find vector_description)/meshes/robots/WD_2_0/base_link.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Front wheels (shared) -->
+  <xacro:front_wheels/>
+
+  <!-- Rear suspension (shared macro, WD_2_0-specific values) -->
+  <xacro:rear_suspension_side
+    side="left"
+    wheel_name="back_left_wheel"
+    support_name="back_left_support"
+    suspension_joint_x="${back_left_suspension_joint_x}"
+    suspension_joint_y="${back_left_suspension_joint_y}"
+    suspension_joint_z="${back_left_suspension_joint_z}"
+    support_origin_xyz="1.187513 -0.477 -0.3736"
+    support_mesh="file://$(find vector_description)/meshes/robots/common/back_left_support.stl"
+    support_inertial_xyz="${back_left_support_x} ${back_left_support_y} ${back_left_support_z}"
+    wheel_joint_x="${back_left_wheel_joint_x}"
+    wheel_joint_y="${back_left_wheel_joint_y}"
+    wheel_joint_z="${back_left_wheel_joint_z}"
+    wheel_joint_rpy="${pi/2} 0 0"
+    wheel_length="0.1"
+    wheel_has_visual_origin="false"/>
+
+  <xacro:rear_suspension_side
+    side="right"
+    wheel_name="back_right_wheel"
+    support_name="back_right_support"
+    suspension_joint_x="${back_right_suspension_joint_x}"
+    suspension_joint_y="${back_right_suspension_joint_y}"
+    suspension_joint_z="${back_right_suspension_joint_z}"
+    support_origin_xyz="1.187513 0.477 -0.3736"
+    support_mesh="file://$(find vector_description)/meshes/robots/common/back_right_support.stl"
+    support_inertial_xyz="${back_right_support_x} ${back_right_support_y} ${back_right_support_z}"
+    wheel_joint_x="${back_right_wheel_joint_x}"
+    wheel_joint_y="${back_right_wheel_joint_y}"
+    wheel_joint_z="${back_right_wheel_joint_z}"
+    wheel_joint_rpy="${-pi/2} 0 0"
+    wheel_length="0.1"
+    wheel_has_visual_origin="false"/>
+
+  <!-- ==================== JOINTS ==================== -->
+
+  <!-- Charging pad (shared) -->
+  <xacro:charging_pad/>
+
+  <!-- Hitch system (shared) -->
+  <xacro:hitch_system
+    left_hitch_mesh="file://$(find vector_description)/meshes/robots/WD_2_0/hitch_arm.stl"
+    right_hitch_mesh="file://$(find vector_description)/meshes/robots/WD_2_0/hitch_arm.stl"/>
+
+  <!-- Antenna system (shared) -->
+  <xacro:antenna_system/>
+
+  <!-- DiffDrive Gazebo plugin (shared) -->
+  <xacro:diff_drive_plugin/>
+
+</robot>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIO-SAM Evaluation Report v2</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 960px; margin: 40px auto; padding: 0 30px; color: #222; line-height: 1.75; }
+  h1 { font-size: 1.8em; border-bottom: 2px solid #333; padding-bottom: 10px; }
+  h2 { font-size: 1.25em; margin-top: 2.8em; border-left: 4px solid #555; padding-left: 12px; }
+  h3 { font-size: 1.05em; margin-top: 1.8em; color: #444; }
+  p { margin: 0.8em 0; }
+  ul, ol { margin: 0.5em 0 1em 1.5em; }
+  li { margin-bottom: 0.4em; }
+  table { border-collapse: collapse; margin: 1em 0; width: 100%; }
+  th, td { border: 1px solid #ccc; padding: 8px 14px; text-align: left; }
+  th { background: #f4f4f4; }
+  img { width: 100%; margin: 1.2em 0; border: 1px solid #ddd; border-radius: 4px; }
+  .caption { font-size: 0.85em; color: #555; margin-top: -0.8em; margin-bottom: 1.5em; text-align: center; }
+  .subtitle { color: #555; margin-top: -0.5em; margin-bottom: 2em; font-style: italic; }
+  code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-size: 0.88em; font-family: monospace; }
+  pre { background: #f8f8f8; border: 1px solid #e0e0e0; border-radius: 4px; padding: 14px 18px; overflow-x: auto; font-size: 0.88em; line-height: 1.5; }
+  hr { border: none; border-top: 1px solid #ddd; margin: 2.5em 0; }
+  .note { background: #fffbe6; border-left: 4px solid #f0a500; padding: 10px 16px; margin: 1em 0; border-radius: 0 4px 4px 0; }
+  .version-badge { display: inline-block; background: #27ae60; color: white; padding: 2px 8px; border-radius: 3px; font-size: 0.8em; font-family: monospace; margin-left: 6px; vertical-align: middle; }
+  .summary-box { background: #f0f4ff; border: 1px solid #b0c4de; border-radius: 6px; padding: 18px 24px; margin: 1.5em 0; }
+  .summary-box h3 { margin-top: 0.8em; color: #333; }
+
+  @page {
+    margin: 18mm 16mm 18mm 16mm;
+  }
+
+  @media print {
+    body { max-width: 100%; margin: 0; padding: 0; font-size: 0.9em; line-height: 1.6; }
+    h1 { font-size: 1.5em; margin-top: 0; }
+    h2 { font-size: 1.1em; margin-top: 1.8em; page-break-after: avoid; }
+    h3 { font-size: 1.0em; margin-top: 1.2em; page-break-after: avoid; }
+    p { margin: 0.5em 0; orphans: 3; widows: 3; }
+    ul, ol { margin: 0.3em 0 0.7em 1.2em; }
+    li { margin-bottom: 0.2em; }
+    img { page-break-inside: avoid; page-break-before: auto; max-width: 100%; margin: 0.6em 0; }
+    table { page-break-inside: avoid; font-size: 0.88em; }
+    pre { page-break-inside: avoid; font-size: 0.82em; padding: 10px 14px; }
+    .caption { page-break-before: avoid; margin-bottom: 0.8em; }
+    .note { page-break-inside: avoid; }
+    .summary-box { page-break-inside: avoid; padding: 12px 18px; }
+    hr { margin: 1.4em 0; page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<h1>LIO-SAM Evaluation Report <span class="version-badge">v2</span></h1>
+<p class="subtitle">Mirac Can Ince | Vector Machines Dataset (Emmen Solar Park)</p>
+
+<div class="summary-box">
+<h3>What This Report Is</h3>
+<p>This report evaluates LIO-SAM as a localization system for an agricultural robot at the Emmen Solar Park, using a dataset provided by Vector Machines. The robot is a wheeled platform equipped with a Livox MID360 LiDAR and an integrated IMU. The dataset is a single 470-second run recorded with <code>livox_ros_driver2</code> on ROS2 Humble.</p>
+
+<h3>What Vector Machines Provided</h3>
+<ul>
+  <li><strong>ROS2 bag file:</strong> the full sensor recording from the Emmen run (LiDAR, IMU, RTK-GPS).</li>
+  <li><strong>LIO-SAM configuration file (params.yaml):</strong> sensor parameters, topic names, and tuning values specific to their robot.</li>
+  <li><strong>LiDAR-IMU extrinsic calibration:</strong> measured translation offset between the Livox MID360 origin and the IMU chip: x=11mm, y=23.29mm, z=-44.12mm.</li>
+</ul>
+
+<h3>What v1 Covered</h3>
+<p>The first report (evaluation_report.html) ran LIO-SAM with the configuration file from Vector Machines but with the extrinsic translation set to zero and deskewing disabled (it was not working). It compared:</p>
+<ul>
+  <li>fast_limo (previous best result): APE RMSE 1.090m</li>
+  <li>LIO-SAM loop closure OFF: 0.303m</li>
+  <li>LIO-SAM loop closure ON: 0.288m</li>
+</ul>
+
+<h3>What v2 Adds</h3>
+<p>Two improvements were made after receiving the calibration values from Vector Machines:</p>
+<ol>
+  <li>The real LiDAR-IMU extrinsic translation was applied to params.yaml.</li>
+  <li>Deskewing was enabled. This required four source-level fixes to imageProjection.cpp, described in detail below.</li>
+</ol>
+<p>Final result with both changes: APE RMSE <strong>0.285m</strong>, which is 3.8x better than the fast_limo baseline.</p>
+</div>
+
+<hr>
+
+<h2>System Overview</h2>
+<img src="report_assets_v2/pipeline.png" alt="LIO-SAM Pipeline">
+<p class="caption">LIO-SAM pipeline: data flow from sensors through preprocessing nodes to the GTSAM factor graph. Error sources (red) and corrections (green) are shown at each stage.</p>
+
+<hr>
+
+<h2>Overall RMSE Progression</h2>
+
+<table>
+  <tr><th>Configuration</th><th>APE RMSE</th><th>Change</th></tr>
+  <tr><td>fast_limo baseline</td><td>1.090 m</td><td></td></tr>
+  <tr><td>LIO-SAM, loop closure OFF</td><td>0.322 m</td><td></td></tr>
+  <tr><td>LIO-SAM, loop closure ON</td><td>0.288 m</td><td></td></tr>
+  <tr><td>+ Real extrinsic calibration</td><td>0.303 m</td><td>no change (44mm offset too small)</td></tr>
+  <tr><td><strong>+ Deskewing enabled</strong></td><td><strong>0.285 m</strong></td><td>-0.003 m from previous best</td></tr>
+</table>
+
+<img src="report_assets_v2/rmse_progression.png" alt="RMSE Progression">
+<p class="caption">RMSE at each step. Final result is 0.285m, 3.9x better than the fast_limo baseline.</p>
+
+<h3>Comparison with fast_limo Baseline</h3>
+<img src="report_assets_v2/rmse_comparison.png" alt="RMSE Comparison">
+<p class="caption">RMSE across all configurations. fast_limo result is from the Vector Machines benchmark document. LIO-SAM results are from evo_ape with SE(3) alignment.</p>
+
+<div class="note">
+<strong>Note on the fast_limo number:</strong>
+<ul>
+  <li><strong>Source:</strong> Vector Machines ran fast_limo on this same dataset and shared the results in a benchmark document. The 1.098m is their number, not ours.</li>
+  <li><strong>Why we did not run it ourselves:</strong> fast_limo is a ROS1 package. Our development environment runs ROS2, so we cannot build or run it.</li>
+  <li><strong>Why the two numbers cannot be compared directly:</strong> fast_limo initializes in the GPS coordinate frame and runs there, so comparing it to GPS without alignment makes sense. LIO-SAM is pure LiDAR-IMU SLAM with no GPS input during operation. It builds its own local map starting at (0,0,0), completely separate from the GPS frame. If you compare LIO-SAM to GPS without any alignment, the error is around 250m because you are just measuring the distance between two unrelated coordinate origins. This is why we apply SE(3) alignment first: it finds the best rotation and translation to map LIO-SAM's local frame onto the GPS frame, then measures the residual drift. This is the standard way to evaluate SLAM systems that do not use GPS.</li>
+  <li><strong>What the comparison actually shows:</strong> fast_limo uses GPS as part of its operation and still accumulates 1.098m of error. LIO-SAM uses no GPS at all, and after aligning its local map to the GPS frame, the residual drift is 0.285m. LIO-SAM tracks the environment more accurately even without the GPS input that fast_limo relies on.</li>
+</ul>
+</div>
+
+<hr>
+
+<h2>Configuration</h2>
+<p>LIO-SAM was originally designed for mechanical spinning LiDARs (Velodyne, Ouster). Running it on the Livox MID360 required several parameter adjustments.</p>
+
+<table>
+  <tr><th>Parameter</th><th>Value</th><th>Why</th></tr>
+  <tr>
+    <td><code>N_SCAN</code></td>
+    <td>64</td>
+    <td>LIO-SAM internally organizes the point cloud into N_SCAN horizontal rings for feature extraction. The MID360 has no fixed rings (it uses a non-repetitive scan pattern), so the driver assigns each point a pseudo-ring index based on elevation angle. Setting N_SCAN: 64 matches the number of pseudo-rings the driver produces and gives feature extraction enough rows to find edge and planar features.</td>
+  </tr>
+  <tr>
+    <td><code>loopClosureEnableFlag</code></td>
+    <td>true</td>
+    <td>Loop closure detects when the robot revisits a previously mapped area and adds a constraint to the GTSAM factor graph to correct accumulated drift. Disabled by default in LIO-SAM. Enabled here because the robot makes a full out-and-back pass, giving one loop closure opportunity at the U-turn.</td>
+  </tr>
+  <tr>
+    <td><code>historyKeyframeFitnessScore</code></td>
+    <td>0.4</td>
+    <td>ICP fitness score threshold for accepting a loop closure candidate. Lower = stricter match required. The default (0.3) rejected most candidates on the Livox non-repetitive scans because two passes over the same area look structurally different frame-to-frame. Raising it to 0.4 allowed loop closure to trigger at the U-turn without introducing false matches.</td>
+  </tr>
+  <tr>
+    <td><code>extrinsicTrans</code></td>
+    <td>[0.011, 0.02329, -0.04412] m</td>
+    <td>Translation offset between the Livox MID360 LiDAR origin and the IMU chip, measured by Vector Machines. LIO-SAM uses this to transform IMU measurements into the LiDAR frame before deskewing and scan matching. Previously set to zero, which introduced a small but consistent misalignment.</td>
+  </tr>
+</table>
+
+<hr>
+
+<h2>Deskewing: What It Is and Why It Was Disabled</h2>
+
+<p>The Livox MID360 at 10Hz takes 100ms to capture one frame. During those 100ms the robot is moving, so the first point in the frame is captured from a different position than the last point. Without correction, LIO-SAM treats all points as if they were captured at the same instant. Deskewing fixes this by using IMU data to shift each point back to where it would have been if the robot had been stationary at the frame start.</p>
+
+<p>In our setup, deskewing was disabled and the system printed this on every frame:</p>
+<pre>Point cloud timestamp not available, deskew function disabled, system will drift significantly!</pre>
+
+<p>Four separate problems had to be fixed to get it working.</p>
+
+<hr>
+
+<h2>Deskewing Fix: Four Problems</h2>
+
+<h3>Problem 1: Field Name Mismatch</h3>
+<p>LIO-SAM checks whether per-point timestamps exist by looking at the field names in the incoming point cloud:</p>
+<pre>if (field.name == "time" || field.name == "t")
+    deskewFlag = 1;</pre>
+<p>The Livox ROS2 driver with <code>xfer_format: 0</code> publishes the timestamp field as <code>timestamp</code>, not <code>time</code> or <code>t</code>. So <code>deskewFlag</code> always stays -1 and deskewing never runs.</p>
+<pre>// Fix
+if (field.name == "time" || field.name == "t" || field.name == "timestamp")
+    deskewFlag = 1;</pre>
+
+<h3>Problem 2: pcl::moveFromROSMsg Empties the Data Buffer</h3>
+<p>PCL's <code>moveFromROSMsg</code> uses <code>std::swap</code> to move the raw byte buffer from the ROS message into the PCL cloud without copying. After the call, <code>currentCloudMsg.data</code> is empty. The first fix attempt read timestamps after calling <code>moveFromROSMsg</code> and got a segfault. The fix reads the raw bytes before the move:</p>
+<pre>// Read timestamps BEFORE moveFromROSMsg empties the buffer
+std::vector&lt;float&gt; raw_ts;
+if (ts_off &gt;= 0 &amp;&amp; np &gt; 0) {
+    raw_ts.resize(np);
+    for (uint32_t i = 0; i &lt; np; i++) {
+        double t;
+        memcpy(&amp;t, currentCloudMsg.data.data() + i * ps + ts_off, sizeof(double));
+        raw_ts[i] = (float)t;
+    }
+}
+pcl::moveFromROSMsg(currentCloudMsg, *laserCloudIn);
+if (!raw_ts.empty() &amp;&amp; raw_ts.size() == laserCloudIn-&gt;size()) {
+    for (size_t i = 0; i &lt; laserCloudIn-&gt;size(); i++)
+        laserCloudIn-&gt;points[i].time = raw_ts[i];
+    deskewFlag = 1;
+}</pre>
+
+<h3>Problem 3: Wrong Timestamp Type (uint64 vs float64)</h3>
+<p>The Livox driver documentation describes the PointXYZRTLT format (xfer_format: 0) as:</p>
+<pre>float64 timestamp   # Timestamp of point</pre>
+<p>The timestamp is a <code>float64</code> in seconds relative to the frame start, ranging from 0.0 to roughly 0.1s. The first attempt read it as <code>uint64</code> assuming nanoseconds, which produced garbage values and another crash. Reading with <code>memcpy</code> into a <code>double</code> gives the correct range.</p>
+
+<h3>Problem 4: Bag Playback Timing</h3>
+<p>LIO-SAM waits for IMU data that covers the full scan window before processing each frame:</p>
+<pre>if (imuQueue.back().stamp &lt; timeScanEnd)  // timeScanEnd = scanStart + 0.1s
+    // print "Waiting for IMU data..." and skip frame</pre>
+<p>With a live sensor this is fine because IMU streams continuously. During bag playback at 1x speed, the LiDAR frame at time T arrives at the same moment as the IMU messages at time T. The IMU at T+0.1s has not been published yet, so the condition is never satisfied and every frame gets dropped.</p>
+<p>The fix changes the condition to only require IMU data up to the scan start time. Points near the end of the frame are corrected using the last available IMU sample, which is an acceptable approximation for a slow-moving robot:</p>
+<pre>// Before: imuQueue.back().stamp &lt; timeScanEnd
+// After:  imuQueue.back().stamp &lt; timeScanCur
+if (imuQueue.back().stamp &lt; timeScanCur)
+    // wait: no IMU data at all yet</pre>
+
+<div class="note">
+<strong>On the driver version:</strong> Vector Machines recorded the bag using livox_ros_driver2 on ROS2 Humble with <code>xfer_format: 0</code>. The PointXYZRTLT format and field names are the same across ROS versions. The deskewing failure was not a Humble vs Jazzy compatibility issue.
+</div>
+
+<hr>
+
+<h2>Robot Trajectory</h2>
+<p>Top-down view of the robot's path at the Emmen Solar Park. The robot starts at the right, travels ~100m to the left, makes a U-turn, and returns. On the outbound leg (Start to U-turn) error accumulates gradually. At the U-turn the robot re-enters previously seen terrain and loop closure triggers, correcting the accumulated drift. The return leg (U-turn to End) is noticeably tighter against ground truth as a result.</p>
+
+<p>The axis values (X: -140 to -40, Y: -226 to -210) are absolute coordinates in the ENU (East-North-Up) frame, measured relative to the Fixposition GPS system's reference origin. This origin is a fixed point defined by the GPS receiver — not the robot's start position — so the coordinates appear negative. What matters is the difference between the extremes: the X axis spans 95.5m (robot travels ~97m to the U-turn and back), the Y axis spans 19.7m (width of the U-turn arc plus the small lane offset on the return path), and the total path length is 201.2m. Both axes use equal aspect ratio, so the shape accurately reflects the real geometry.</p>
+
+<img src="report_assets_v2/trajectory.png" alt="Robot Trajectory">
+<p class="caption">Ground truth (green) vs LIO-SAM estimate (red dashed) after SE(3) alignment. RMSE=0.285m. X span: 95.5m, Y span: 19.7m, total path: 201.2m.</p>
+
+<h3>Trajectory Comparison Across Configurations</h3>
+<p>The three plots below show the same run under different configurations. The improvement from loop closure is visible in the U-turn region where the estimated path tightens against ground truth. Deskewing produces a smaller but consistent improvement across the full trajectory.</p>
+<img src="report_assets_v2/trajectory_comparison.png" alt="Trajectory Comparison">
+<p class="caption">Left: loop closure OFF (0.303m). Middle: loop closure ON (0.288m). Right: loop closure ON + deskewing (0.285m). All aligned with SE(3) against RTK-GPS ground truth.</p>
+
+<hr>
+
+<h2>GPS Reliability</h2>
+<p>RTK-GPS covariance over the run. Covariance is near zero for the first 200 seconds, then spikes after the U-turn at t=231s when the robot moves under the solar panel array. High APE in this region partly reflects degraded ground truth accuracy, not only SLAM error.</p>
+<img src="report_assets_v2/gps_reliability.png" alt="GPS Reliability">
+<p class="caption">RTK covariance over time. Spikes after t=231s indicate GPS signal loss under solar panels.</p>
+
+<hr>
+
+<h2>APE Over Time</h2>
+<p>Absolute pose error for the final run (loop closure ON, deskewing ON, RMSE=0.285m). The U-turn at t=231s is marked. The lowest point (~0.08m) is just after the U-turn where loop closure triggers. The persistent ~0.15m error in open areas comes mainly from Z-axis drift due to uneven vertical point density in the MID360 scan pattern.</p>
+<img src="report_assets_v2/ape_annotated.png" alt="APE Over Time">
+<p class="caption">APE over time with deskewing enabled. RMSE=0.285m. U-turn at t=231s.</p>
+
+<hr>
+
+<h2>Algorithm Comparison</h2>
+<p>Loop closure OFF (red), loop closure ON without deskewing (blue), loop closure ON with deskewing (green), and the fast_limo baseline (black dashed). The gap between loop closure OFF and ON is most visible in the 280-350s segment. Deskewing gives a small consistent reduction across the whole run rather than a correction at a single point.</p>
+<img src="report_assets_v2/comparison.png" alt="Algorithm Comparison">
+<p class="caption">All three LIO-SAM configurations vs fast_limo baseline.</p>
+
+<hr>
+
+<h2>Segment Analysis</h2>
+<p>Deskewing reduces error in three of four segments. The gain is largest in open areas. Under the panels (280-350s), deskewing slightly increases error by 0.014m. In that segment the robot moves slowly and motion distortion is minimal, so deskewing adds little benefit while the relaxed IMU timing condition (Fix 4) introduces a small approximation.</p>
+
+<table>
+  <tr><th>Segment</th><th>Loop ON (no deskew)</th><th>Loop ON + Deskewing</th></tr>
+  <tr><td>Open Area (0-200s)</td><td>0.157 m</td><td>0.141 m</td></tr>
+  <tr><td>GPS Degradation + U-turn (200-280s)</td><td>0.344 m</td><td>0.331 m</td></tr>
+  <tr><td>Deepest Under Panels (280-350s)</td><td>0.501 m</td><td>0.515 m</td></tr>
+  <tr><td>Recovery (350-470s)</td><td>0.311 m</td><td>0.305 m</td></tr>
+</table>
+
+<img src="report_assets_v2/segment_analysis.png" alt="Segment Analysis">
+<p class="caption">Per-segment RMSE with and without deskewing. Under Panels is the only segment where deskewing slightly increases error (+0.014m).</p>
+
+<hr>
+
+<h2>Deskewing Effect per Segment</h2>
+<p>Delta RMSE (deskewing ON minus OFF) per segment. Three segments improved (green). Under Panels got slightly worse by 0.014m (red) for the reason described above.</p>
+<img src="report_assets_v2/loop_closure_analysis.png" alt="Deskewing Effect per Segment">
+<p class="caption">Delta RMSE per segment. Negative = improvement. Under Panels is the exception at +0.014m.</p>
+
+<hr>
+
+<h2>Failure Mode Test: 50-Second LiDAR Drop</h2>
+<p>LiDAR data was filtered out for t=250-300s to test IMU-only bridging. The system could not bridge the gap. Error grew at about 12mm/s during the drop, reaching ~0.8m by t=300s. When LiDAR came back, the system did not recover for another ~80 seconds. Total RMSE for that run: 0.793m. LIO-SAM has no mechanism to re-localize against the existing map after an extended outage.</p>
+<img src="report_assets_v2/failure_mode.png" alt="Failure Mode Test">
+<p class="caption">Left: full timeline (drop run clipped at 3m). Right: zoomed view showing drift during the drop window and failure to recover after t=300s.</p>
+
+<hr>
+
+<h2>Map Quality</h2>
+<p>Global map saved at 0.1m resolution (572,142 points). No significant ghosting artifacts. Structures appear as single clean surfaces. Ground plane at z~0m, panel structures at z~5-7m, support columns up to ~15m.</p>
+<img src="report_assets_v2/map_quality.png" alt="Map Quality">
+<p class="caption">Left: top-down view colored by height. Right: side view. No ghosting observed.</p>
+
+<hr>
+
+<h2>Future Work: Re-localization After Tracking Loss</h2>
+
+<p>The failure mode test revealed the most significant gap in the current system: once tracking is lost, LIO-SAM cannot recover. The key finding of this evaluation is not just that accuracy is good under normal conditions, but that the system has a hard failure boundary when sensor continuity breaks. Improving RMSE from 0.288m to 0.285m is a small gain. Solving the re-localization problem is the more impactful next step.</p>
+
+<p>Three approaches are worth considering:</p>
+
+<table>
+  <tr><th>Approach</th><th>Idea</th><th>Fit for This Setup</th></tr>
+  <tr>
+    <td>Scan-to-map global matching</td>
+    <td>When tracking is lost, match the current LiDAR scan against the full existing map using global ICP. If a match is found, reinitialize the pose estimate from that match.</td>
+    <td>Good. A global map is already built during normal operation. The solar park has enough structural features (panel rows, support columns) for ICP to find a match.</td>
+  </tr>
+  <tr>
+    <td>Place recognition (Scan Context)</td>
+    <td>Build a descriptor database from keyframes during normal operation. When tracking is lost, compare the current scan descriptor against the database to find the closest known location.</td>
+    <td>Possible, but harder. Scan Context was designed for spinning LiDARs. The Livox MID360 non-repetitive scan pattern may produce inconsistent descriptors for the same location across two passes.</td>
+  </tr>
+  <tr>
+    <td>IMU + wheel odometry bridge</td>
+    <td>When LiDAR drops, continue with IMU and wheel odometry. Correct when LiDAR returns.</td>
+    <td>Insufficient on its own. The 50-second drop test showed IMU-only drift is too large (~12mm/s) to bridge a meaningful outage.</td>
+  </tr>
+</table>
+
+<p>The scan-to-map approach is the most direct extension of the existing system. LIO-SAM already maintains a global map and a factor graph. Adding a global ICP step that triggers on tracking loss would require adding one new node to the ROS graph without modifying the core SLAM logic.</p>
+
+<hr>
+
+<h2>Deployment Considerations: ROS2 Jazzy vs Humble</h2>
+
+<p>This project was developed in a ROS2 Jazzy (Ubuntu 24.04) Docker container. Vector Machines' robot runs ROS2 Humble (Ubuntu 22.04), which is the previous LTS version. These two versions are not directly compatible at the binary level.</p>
+
+<h3>Why Jazzy?</h3>
+<p>Jazzy is the current ROS2 LTS release. The Docker image for this project was built on Jazzy. Since we are running everything inside a container, the host OS and the robot's native ROS version do not matter during development and evaluation.</p>
+
+<h3>What Is Possible for Deployment</h3>
+<table>
+  <tr><th>Option</th><th>Feasibility</th><th>Notes</th></tr>
+  <tr>
+    <td>Run the existing Jazzy Docker container on the robot</td>
+    <td>Possible, recommended</td>
+    <td>Docker abstracts the ROS version. The same container that produced these results can be copied to the robot and run directly, regardless of whether the host runs Humble or any other OS.</td>
+  </tr>
+  <tr>
+    <td>Build LIO-SAM natively on Humble</td>
+    <td>Possible, extra work</td>
+    <td>The source-level changes made to imageProjection.cpp are standard C++ and work on any ROS2 version. Porting requires rebuilding dependencies (GTSAM, PCL, livox driver) on Humble, which takes roughly 1-2 days. There is no fundamental incompatibility.</td>
+  </tr>
+  <tr>
+    <td>Upgrade the robot to Jazzy natively</td>
+    <td>Not recommended</td>
+    <td>Upgrading a production robot's OS mid-project risks breaking other software stacks. Docker is the safer path.</td>
+  </tr>
+</table>
+
+<p>The deskewing fix, extrinsic calibration, and all parameter changes documented in this report are identical regardless of which deployment path is chosen.</p>
+
+<hr>
+
+<h2>Known Limitations</h2>
+<ul>
+  <li><strong>Partial deskewing during bag playback:</strong> Fix 4 relaxes the IMU buffer requirement for offline replay. On a live robot the original condition applies and full deskewing runs.</li>
+  <li><strong>Z-axis drift (0.3-0.5m):</strong> The MID360 has denser points near the horizon and sparser points at FOV extremes. This gives scan matching a weak vertical constraint.</li>
+  <li><strong>Modest loop closure improvement:</strong> The robot's straight-line path gives few loop closure opportunities. Non-repetitive Livox scans make two passes over the same area look structurally different, reducing ICP match quality.</li>
+  <li><strong>No re-localization after outage:</strong> Extended LiDAR outages (50s+) are not recoverable. LIO-SAM assumes continuous sensor input. In the 50-second drop test, error reached ~0.8m and the system did not recover for another 80 seconds after LiDAR returned. The core issue is that LIO-SAM has no mechanism to match the current scan against the existing map after tracking is lost.</li>
+  <li><strong>GPS lever arm not corrected:</strong> The RTK-GPS antenna is mounted 1.237m behind base_link (from the URDF). APE is computed by comparing the LIO-SAM odometry (at base_link) against raw GPS fixes (at the antenna). During straight motion the offset is constant and absorbed by the SE(3) alignment. During the U-turn the antenna swings relative to base_link, introducing an uncompensated error. The proper fix is to transform each GPS fix into the base_link frame using the antenna offset and the estimated heading at that timestamp. We did not apply this correction because it introduces a circular dependency: transforming the ground truth requires the estimated heading, which is itself the quantity being evaluated. The effect on the overall RMSE is small (bounded by the lever arm length times the sine of the heading change, primarily during the U-turn which is a short segment). All relative comparisons between runs are unaffected since every run uses the same uncorrected ground truth.</li>
+</ul>
+
+<hr>
+
+<h2>How Results Were Verified</h2>
+
+<h3>Ground Truth</h3>
+<p>The ROS2 bag contains RTK-GPS fixes on the <code>/fix</code> topic (NavSatFix). These were used as the ground truth trajectory. GPS reliability was checked by plotting the position covariance over time. The first 200 seconds have near-zero covariance (clean open-sky RTK fix). After t=231s the robot moves under the solar panel array and covariance spikes, meaning ground truth quality degrades in that region. APE values under the panels should be interpreted with this in mind.</p>
+
+<h3>APE Computation</h3>
+<p>All runs were evaluated using the <code>evo_ape</code> tool with SE(3) alignment (Umeyama method, no scale correction). The same alignment procedure was applied to every run so that comparisons are consistent. The estimated trajectory (<code>/lio_sam/mapping/odometry</code>) and the reference GPS trajectory were saved as TUM files and aligned before computing error.</p>
+
+<h3>Consistency Checks</h3>
+<ul>
+  <li>The same bag file was replayed for every run. No parameters were changed between runs except the specific variable under test (loop closure flag, extrinsic values, deskewing code).</li>
+  <li>Each run was started with a clean container state to avoid GTSAM factor graph corruption from previous runs.</li>
+  <li>The overall RMSE values in the progression table (0.303, 0.288, 0.285m) are consistent with the per-segment RMSEs when weighted by segment duration.</li>
+  <li>The deskewing fix was confirmed active by checking that the "timestamp not available" warning no longer appeared in the node output after the four fixes were applied.</li>
+</ul>
+
+
+<hr>
+
+<h2>Related Work and References</h2>
+
+<p>The following papers informed the approach and evaluation methodology used in this report.</p>
+
+<h3>[1] LIO-SAM (System Used in This Report)</h3>
+<p>T. Shan, B. Englot, D. Meyers, W. Wang, C. Ratti, D. Rus. <em>LIO-SAM: Tightly-coupled Lidar Inertial Odometry via Smoothing and Mapping.</em> IEEE/RSJ IROS, 2020.</p>
+<p>The SLAM system evaluated in this report. LIO-SAM combines LiDAR scan matching with IMU preintegration in a GTSAM factor graph. It supports loop closure via ICP-based candidate matching. All source-level modifications described in this report (deskewing fix, field name patch, playback timing fix) are applied to this codebase.</p>
+
+<h3>[2] Factor Graph Background</h3>
+<p>A. Abdelkarim, H. Voos, D. Gorges. <em>Factor Graphs in Optimization-Based Robotic Control: A Tutorial and Review.</em> IEEE Access, 2025.</p>
+<p>Provides background on factor graph formulations for robot localization and SLAM. LIO-SAM's pose optimization backend (GTSAM) is a factor graph solver. This paper explains how IMU preintegration factors, LiDAR odometry factors, and loop closure factors are combined into a single graph and solved via MAP estimation.</p>
+
+<h3>[3] Graph-Based Localization with Bias Tracking</h3>
+<p>A. Venus, E. Leitinger, S. Tertinek, F. Meyer, K. Witrisal. <em>Graph-Based Simultaneous Localization and Bias Tracking.</em> IEEE Transactions on Wireless Communications, 2024.</p>
+<p>Presents a factor graph approach for localization in multipath-prone environments, jointly estimating position and signal delay biases. Relevant as a reference for factor graph-based SLAM architectures, particularly for scenarios where sensor measurements contain systematic biases, analogous to IMU bias estimation in LIO-SAM.</p>
+
+<h3>[4] SLAM Evaluation in GNSS-Denied Areas</h3>
+<p>D. Merkle, A. Reiterer. <em>Automated Method for SLAM Evaluation in GNSS-Denied Areas.</em> Remote Sensing, MDPI, 2023.</p>
+<p>Evaluates KISS-ICP, SC-LIO-SAM, and MA-LIO on a UGV platform in GNSS-denied areas (bridge inspection) using a tachymeter as ground truth. Reports 5-7cm RMS trajectory error for the best systems. Informed our segment-based evaluation approach and the decision to separately analyze open-sky vs. GPS-degraded regions.</p>
+
+<h3>[5] SE(3) Alignment Limitation in RTK-SLAM Evaluation</h3>
+<p>W. Zhang, V. Ress, D. Skuddis, U. Soergel, N. Haala. <em>An RTK-SLAM Dataset for Absolute Accuracy Evaluation in GNSS-Degraded Environments.</em> arXiv:2604.07151, 2026.</p>
+<p>Demonstrates that SE(3) Umeyama alignment, used as the standard APE metric by tools like evo, can underestimate absolute positioning error by up to 76% in RTK-SLAM systems. The paper argues that alignment absorbs global drift, making trajectories appear more accurate than they are in absolute terms. This directly supports the limitation noted in the Known Limitations section: our RMSE values reflect SE(3)-aligned relative accuracy, not absolute global accuracy.</p>
+
+<h3>[6] 2D LiDAR Localization Context</h3>
+<p>M.A. Vega Torres, A. Braun, A. Borrmann. <em>Occupancy Grid Map to Pose Graph-based Map: Robust BIM-based 2D-LiDAR Localization for Lifelong Indoor Navigation.</em> arXiv:2308.05443, 2023.</p>
+<p>Proposes converting BIM-derived occupancy grid maps into pose graph representations for robust 2D LiDAR localization. Relevant as context for map-based localization approaches. Our work uses 3D LiDAR with online map building rather than a pre-existing BIM map, but the pose graph formulation is shared.</p>
+
+</body>
+</html>

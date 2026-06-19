@@ -1,0 +1,68 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!--
+    Antenna links, joints, and Gazebo navsat sensors shared across all robot variants.
+    Expects the following properties to be defined in the including file:
+      - base_antenna_joint_x/y/z
+      - rover_antenna_joint_x/y/z
+  -->
+  <xacro:macro name="antenna_system">
+
+    <link name="base_antenna">
+      <xacro:if value="${robot_type_property != 'WD_2_0'}">
+        <visual>
+          <origin xyz="0 0 -0.015" rpy="0 0 -1.57"/>
+          <geometry>
+            <mesh filename="file://$(find vector_description)/meshes/robots/common/ublox_antenna.stl" scale="0.001 0.001 0.001"/>
+          </geometry>
+          <material name="black"/>
+        </visual>
+      </xacro:if>
+    </link>
+
+    <link name="rover_antenna">
+      <xacro:if value="${robot_type_property != 'WD_2_0'}">
+        <visual>
+          <origin xyz="0 0 -0.015" rpy="0 0 1.57"/>
+          <geometry>
+            <mesh filename="file://$(find vector_description)/meshes/robots/common/ublox_antenna.stl" scale="0.001 0.001 0.001"/>
+          </geometry>
+          <material name="black"/>
+        </visual>
+      </xacro:if>
+    </link>
+
+    <joint name="base_antenna_joint" type="fixed">
+      <origin xyz="${base_antenna_joint_x} ${base_antenna_joint_y} ${base_antenna_joint_z}" rpy="0.0 0.0 ${-pi/2}"/>
+      <parent link="base_link"/>
+      <child link="base_antenna"/>
+    </joint>
+
+    <gazebo reference="base_antenna">
+      <sensor name="base_antenna_gnss" type="navsat">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <topic>gnss/base/fix_no_covar</topic>
+        <ignition_frame_id>base_antenna</ignition_frame_id>
+      </sensor>
+    </gazebo>
+
+    <joint name="rover_antenna_joint" type="fixed">
+      <origin xyz="${rover_antenna_joint_x} ${rover_antenna_joint_y} ${rover_antenna_joint_z}" rpy="0.0 0.0 ${-pi/2}"/>
+      <parent link="base_link"/>
+      <child link="rover_antenna"/>
+    </joint>
+
+    <gazebo reference="rover_antenna">
+      <sensor name="rover_antenna_gnss" type="navsat">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <topic>gnss/rover/fix_no_covar</topic>
+        <ignition_frame_id>rover_antenna</ignition_frame_id>
+      </sensor>
+    </gazebo>
+
+  </xacro:macro>
+
+</robot>

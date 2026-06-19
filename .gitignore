@@ -6,3 +6,19 @@ __pycache__/
 *.pyc
 data/results/
 data/bags/
+
+# Datasets - too large for git
+emmen_localization_benchmark_2/
+*.mcap
+*.bag
+*.db3
+
+# Claude Code
+.claude/
+
+# Nested git repos (cloneable separately; changes documented in papers/code_changes/)
+src/lio_sam/
+src/fast_limo/
+
+# Large mesh files (over GitHub 50MB limit)
+*.stl

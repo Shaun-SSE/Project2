@@ -1,0 +1,207 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Note: Left mower attachment point is used as a reference point for the other points -->
+  <!-- Left mower attachment point (where the physical pin goes through) -->
+  <xacro:property name="mower_attachment_link_right_xyz" value="-0.365 0.180 -0.045"/>
+  <xacro:property name="mower_attachment_link_left_xyz" value="-0.365 -0.180 -0.045"/>
+
+  <!-- Note: All position properties use left attachment point as a reference point (left arm mounting hole on mowing deck) -->
+  <!-- Mower Motor Positions -->
+  <xacro:property name="mower_left_front_xyz" value="0.51 0.5645 0.0"/>
+  <xacro:property name="mower_right_front_xyz" value="0.51 -0.2055 0.0"/>
+  <xacro:property name="mower_center_mid_xyz" value="0.185 0.1795 0.0"/>
+  <xacro:property name="obstacle_mowing_motor_xyz" value="0.023 -0.264 0.0"/>
+
+  <!-- Front bumper position -->
+  <xacro:property name="mower_front_bumper_xyz" value="0.844 0.18 0.017"/>
+
+  <!-- Front left wheel position -->
+  <xacro:property name="mower_front_left_wheel_xyz" value="0.745 ${0.566 + 0.180} -0.08"/>
+
+  <!-- Front right wheel position -->
+  <xacro:property name="mower_front_right_wheel_xyz" value="0.745 ${-0.566 + 0.180} -0.08"/>
+
+  <!-- LINKS -->
+  <!-- LEFT ATTACHMENT LINK -->
+  <link name="mower_attachment_link_left">
+  </link>
+
+  <!-- RIGHT ATTACHMENT LINK -->
+  <link name="mower_attachment_link_right">
+  </link>
+
+  <!-- MID ATTACHMENT LINK (used for simulation) -->
+  <link name="mower_attachment_point">
+  </link>
+
+  <!-- MAIN MOWER LINK -->
+  <link name="mower_link">
+    <visual>
+      <geometry>
+        <mesh filename="file://$(find vector_description)/meshes/implements/mowers/VECB00RM48_2/vector_mower.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="silver"/>
+    </visual>
+    <collision>
+      <!-- Just a geometry box as collison in Gazebo to make simulation smoother-->
+      <origin xyz="0 0 0" rpy="0 0 1.5700"/> 
+      <geometry>
+        <box size="0.5 0.4 0.05"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mower_attachment_point_link" type="fixed">
+    <parent link="mower_attachment_point"/>
+    <child link="mower_link"/>
+    <origin xyz="0.365 0.0 -0.045" rpy="0 0 0"/> 
+  </joint>
+
+  <joint name="mower_joint_left" type="fixed">
+    <parent link="mower_link"/>
+    <child link="mower_attachment_link_left"/>
+    <origin xyz="${mower_attachment_link_left_xyz} " rpy="0 0 0"/> 
+  </joint>
+
+  <joint name="mower_joint_right" type="fixed">
+    <parent link="mower_link"/>
+    <child link="mower_attachment_link_right"/>
+    <origin xyz="${mower_attachment_link_right_xyz} " rpy="0 0 0"/> 
+  </joint>
+
+  <link name="left_mowing_motor_link">
+    <inertial>
+      <mass value="1e-3"/>
+      <inertia ixx="1e-3" iyy="1e-3" izz="1e-3" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+  </link>
+
+  <joint name="left_mowing_motor_joint" type="continuous">
+    <origin xyz="${mower_left_front_xyz}" rpy="0 0 0"/>
+    <parent link="mower_attachment_link_left"/>
+    <child link="left_mowing_motor_link"/>
+    <axis xyz="0.0 0.0 1.0"/>
+  </joint>
+
+  <link name="obstacle_mowing_motor_link">
+    <inertial>
+      <mass value="1e-3"/>
+      <inertia ixx="1e-3" iyy="1e-3" izz="1e-3" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+  </link>
+  
+  <joint name="obstacle_mowing_motor_joint" type="continuous">
+    <origin xyz="${obstacle_mowing_motor_xyz}" rpy="0 0 0"/>
+    <parent link="mower_attachment_link_left"/>
+    <child link="obstacle_mowing_motor_link"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+
+  <link name="middle_mowing_motor_link">
+    <inertial>
+      <mass value="1e-3"/>
+      <inertia ixx="1e-3" iyy="1e-3" izz="1e-3" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+  </link>
+
+  <joint name="middle_mowing_motor_joint" type="continuous">
+    <origin xyz="${mower_center_mid_xyz}" rpy="0 0 0"/>
+    <parent link="mower_attachment_link_left"/>
+    <child link="middle_mowing_motor_link"/>
+    <axis xyz="0.0 0.0 1.0"/>
+  </joint>
+
+  <link name="right_mowing_motor_link">
+    <inertial>
+      <mass value="1e-3"/>
+      <inertia ixx="1e-3" iyy="1e-3" izz="1e-3" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+  </link>
+
+  <joint name="right_mowing_motor_joint" type="continuous">
+    <origin xyz="${mower_right_front_xyz}" rpy="0 0 0"/>
+    <parent link="mower_attachment_link_left"/>
+    <child link="right_mowing_motor_link"/>
+    <axis xyz="0.0 0.0 1.0"/>
+  </joint>
+
+  <link name="mower_front_bumper">
+    <inertial>
+      <mass value="1e-3"/>
+      <inertia ixx="1e-3" iyy="1e-3" izz="1e-3" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0.0 0.0 0.0" rpy="0 0 1.57"/> 
+      <geometry>
+        <mesh filename="file://$(find vector_description)/meshes/implements/mowers/VECB00RM48_2/mower_front_bumper.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision name="bump_sensor_collision">
+      <origin xyz="0.0 0.0 0.0" rpy="0 0 1.57"/>
+      <geometry>
+        <mesh filename="file://$(find vector_description)/meshes/implements/mowers/VECB00RM48_2/mower_front_bumper.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="mower_front_bumper_joint" type="fixed">
+    <origin xyz="${mower_front_bumper_xyz}" rpy="0 0 0"/>
+    <parent link="mower_attachment_link_left"/>
+    <child link="mower_front_bumper"/>
+  </joint>
+
+  <link name="mower_front_left_wheel">
+    <inertial>
+      <mass value="1e-3"/>
+      <inertia ixx="1e-3" iyy="1e-3" izz="1e-3" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 1.5700"/> 
+      <geometry>
+        <mesh filename="file://$(find vector_description)/meshes/implements/mowers/VECB00RM48_2/support_wheel.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 1.5700"/> 
+      
+      <geometry>
+        <box size="0.5 0.4 0.05"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="mower_front_left_wheel_joint" type="continuous">
+    <origin xyz="${mower_front_left_wheel_xyz}" rpy="0 0 0"/>
+    <parent link="mower_attachment_link_left"/>
+    <child link="mower_front_left_wheel"/>
+    <axis xyz="0.0 1.0 0.0"/>
+  </joint>
+
+  <link name="mower_front_right_wheel">
+    <inertial>
+      <mass value="1e-3"/>
+      <inertia ixx="1e-3" iyy="1e-3" izz="1e-3" ixy="0.0" iyz="0.0" ixz="0.0"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 3.14 1.5700"/>
+      <geometry>
+        <mesh filename="file://$(find vector_description)/meshes/implements/mowers/VECB00RM48_2/support_wheel.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 3.14 1.5700"/>
+      <geometry>
+        <mesh filename="file://$(find vector_description)/meshes/implements/mowers/VECB00RM48_2/support_wheel.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="mower_front_right_wheel_joint" type="continuous">
+    <origin xyz="${mower_front_right_wheel_xyz}" rpy="0 0 0"/>
+    <parent link="mower_attachment_link_left"/>
+    <child link="mower_front_right_wheel"/>
+    <axis xyz="0.0 1.0 0.0"/>
+  </joint>
+</robot>
