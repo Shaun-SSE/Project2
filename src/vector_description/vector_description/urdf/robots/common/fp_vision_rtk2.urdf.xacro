@@ -1,0 +1,89 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="vision_rtk2" params="*origin parent:=base_link name:=fixposition">
+    <link name="${name}_link">
+      <inertial>
+        <origin xyz="0.023922048670446283 -0.00021525145767211114 -0.015087406006937254" rpy="0 0 0"/>
+        <mass value="0.5802912222940576"/>
+        <inertia ixx="0.002908" iyy="0.001217" izz="0.003962" ixy="-3e-06" iyz="-0.0" ixz="-3.5e-05"/>
+      </inertial>
+      <visual>
+        <origin xyz="-0.463295 0 -0.536137" rpy="0 0 0"/>
+        <geometry>
+        <mesh filename="file://$(find vector_description)/meshes/robots/common/gnss.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="transparent">
+          <color rgba="1.0 1.0 1.0 0.0"/>  <!-- Alpha = 0.0 = fully transparent -->
+        </material>
+      </visual>
+      <collision>
+        <origin xyz="-0.463295 0 -0.536137" rpy="0 0 0"/>
+        <geometry>
+        <mesh filename="file://$(find vector_description)/meshes/robots/common/gnss.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <link name="${name}_gnss_link"/>
+    <link name="${name}_imu_link"/>
+
+    <joint name="${name}_joint" type="fixed">
+      <xacro:insert_block name="origin" />
+      <parent link="${parent}"/>
+      <child link="${name}_link"/>
+    </joint>
+
+    <joint name="${name}_gnss_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <parent link="${name}_link"/>
+      <child link="${name}_gnss_link"/>
+    </joint>
+
+    <joint name="${name}_imu_joint" type="fixed">
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <parent link="${name}_link"/>
+      <child link="${name}_imu_link"/>
+    </joint>
+    <gazebo reference="${parent}">
+      <sensor name="${name}_fp" type="navsat">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <topic>fixposition/odometry_llh</topic>
+        <!-- Following tag is used to change the frame id of the sensor -->
+        <ignition_frame_id>${parent}</ignition_frame_id>
+      </sensor>
+    </gazebo>
+
+    <gazebo reference="${name}_imu_link">
+      <sensor name="${name}_imu" type="imu">
+        <always_on>1</always_on>
+        <update_rate>200</update_rate>
+        <visualize>false</visualize>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.0</stddev>
+        </noise>
+        <ignition_frame_id>${name}_imu_link</ignition_frame_id>
+        <topic>fixposition/imu</topic>
+      </sensor>
+    </gazebo>
+
+    <!-- Ignition World Plugin used to replace the libgazebo_ros_p3d from gazebo classic -->
+    <gazebo>
+      <plugin name="ignition::gazebo::systems::OdometryPublisher" filename="ignition-gazebo-odometry-publisher-system">
+        <odom_frame>map</odom_frame>
+        <!-- <robot_base_frame> is by default taken as {name_of_model}/base_footprint -->
+        <robot_base_frame>base_link</robot_base_frame>
+        <odom_publish_frequency>40.0</odom_publish_frequency>
+        <odom_topic>fixposition/ground_truth</odom_topic>
+        
+        <!-- dimensions default is 2d odom, can be changed to 3d -->
+        <dimensions>3</dimensions>
+        <xyz_offset>0 0 0</xyz_offset>
+        <rpy_offset>0 0 0</rpy_offset>
+        <gaussian_noise>0.01</gaussian_noise>
+      </plugin>
+    </gazebo>
+  </xacro:macro>
+</robot>

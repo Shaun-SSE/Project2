@@ -1,0 +1,51 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!--
+    Gazebo DiffDrive plugin shared between WD_2_0 and WD_4_2.
+    Expects the following properties to be defined in the including file:
+      - wheel_separation
+      - wheel_rad
+  -->
+  <xacro:macro name="diff_drive_plugin">
+
+    <gazebo>
+      <plugin name="ignition::gazebo::systems::DiffDrive" filename="ignition-gazebo-diff-drive-system">
+        <!-- Update rate in Hz -->
+        <odom_publish_frequency>50</odom_publish_frequency>:<!-- from <update_rate>-->
+      
+        <!-- wheels -->
+        <left_joint>left_wheel_joint</left_joint>
+        <right_joint>right_wheel_joint</right_joint>
+
+        <!-- kinematics -->
+        <wheel_separation>${wheel_separation}</wheel_separation>
+        <wheel_radius>${wheel_rad}</wheel_radius> <!-- computed from <wheel_diameter> in the original plugin-->
+      
+        <!-- limits -->
+        <!-- 
+        The motor has 2500 rpm, the reduction to the wheels is 1/40. 
+        Therefore max_wheel_acceleration is 1.041666667 (2500/40/60), if the motor gets to 2500 rpm in 1s.
+        The robot linear accelaration will then be 1.041666667 * 2*pi*r_wheel = 1.472621556(1.041666667×2×3.14159265359×0.225)
+        
+        !!!!!!!!!!!!!! Still need to determine in what time does the motor get to max rpm !!!!!!!!!!!!!!!!!!!!!!!!!
+         -->
+        <max_linear_acceleration>1.472621556</max_linear_acceleration> <!-- computed from <max_wheel_acceleration> in the original plugin-->
+      
+        <!-- output -->
+        <publish_odom>true</publish_odom>
+        <publish_odom_tf>false</publish_odom_tf>
+        <publish_wheel_tf>false</publish_wheel_tf>
+
+        <frame_id>odom</frame_id> <!-- from <odometry_frame> -->
+        <child_frame_id>base_link</child_frame_id> <!-- from <robot_base_frame> -->
+        
+        <odom_topic>vector_robot_controller/odom</odom_topic>
+        <topic>vector_robot_controller/cmd_vel_unstamped</topic>
+        <tf_topic>/diff_tf</tf_topic>
+      </plugin>  
+    </gazebo>
+
+  </xacro:macro>
+
+</robot>

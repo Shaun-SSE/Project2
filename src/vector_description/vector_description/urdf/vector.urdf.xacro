@@ -1,0 +1,113 @@
+<?xml version="1.0" ?>
+<robot name="Vector_Robot"
+  xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <!-- Robot configuration -->
+  <xacro:arg name="robot_type" default="WD_4_2"/>
+  <xacro:property name="robot_type_property" default="$(arg robot_type)"/>
+
+  <!-- Mower configuration -->
+  <xacro:arg name="use_mower" default="true"/>
+  <xacro:property name="use_mower_property" default="$(arg use_mower)"/>
+  <xacro:arg name="mower_type" default="VECB00RM48_2"/>
+  <xacro:property name="mower_type_property" default="$(arg mower_type)"/>
+
+  <!-- Hitch configuration -->
+  <xacro:arg name="hitch_height" default="0.3"/>  <!-- set mowing angle (pin in reallife) -->
+
+  <!-- Lidar configuration -->
+  <xacro:arg name="use_lidar" default="true"/>
+  
+  <xacro:if value="${robot_type_property == 'WD_2_0'}">
+    <xacro:arg name="lidar_position" default="0.0 0.0 0.5562"/>
+  </xacro:if>
+  <xacro:if value="${robot_type_property == 'WD_4_2'}">
+    <xacro:arg name="lidar_position" default="0.0 0.0 0.476"/>
+  </xacro:if>
+  <xacro:if value="${robot_type_property == 'WD_4_4'}">
+    <xacro:arg name="lidar_position" default="0.0 0.0 0.476"/>
+  </xacro:if>
+
+  <xacro:arg name="lidar_orientation" default="0.0 0.0 0.0"/>
+
+  <!-- GNSS configuration -->
+  <xacro:arg name="use_gnss" default="true"/>
+  <xacro:arg name="gnss_position" default="-1.236705 0.0 0.536137"/>
+  <xacro:arg name="gnss_orientation" default="0.0 0.0 ${pi}"/>
+  <xacro:arg name="use_sim_tf" default="false"/>
+
+  <!-- Load materials -->
+  <xacro:include filename="$(find vector_description)/urdf/robots/common/materials.xacro" />
+
+  <!-- Load robot model -->
+  <xacro:if value="${robot_type_property == 'WD_2_0'}">
+    <xacro:include filename="$(find vector_description)/urdf/robots/WD_2_0/vector_core.urdf.xacro" />
+  </xacro:if>
+  <xacro:if value="${robot_type_property == 'WD_4_2'}">
+    <xacro:include filename="$(find vector_description)/urdf/robots/WD_4_2/vector_core.urdf.xacro" />
+  </xacro:if>
+  <xacro:if value="${robot_type_property == 'WD_4_4'}">
+    <xacro:include filename="$(find vector_description)/urdf/robots/WD_4_4/vector_core.urdf.xacro" />
+  </xacro:if>
+
+  <!-- Load mower model -->
+  <xacro:if value="${use_mower_property}">
+    <xacro:if value="${mower_type_property == 'VECB00RM48_1'}">
+      <xacro:include filename="$(find vector_description)/urdf/implements/mowers/VECB00RM48_1/vector_mower.urdf.xacro" />
+    </xacro:if>
+    <xacro:if value="${mower_type_property == 'VECB00RM48_2'}">
+      <xacro:include filename="$(find vector_description)/urdf/implements/mowers/VECB00RM48_2/vector_mower.urdf.xacro" />
+    </xacro:if>
+    <joint name="mower_attachment_left" type="fixed">
+      <parent link="hitch_position"/>
+      <child link="mower_attachment_point"/>
+      <origin xyz="0.0 0.0 0.0" rpy="0.0 $(arg hitch_height) 0.0"/>
+      <dynamics damping="0.0" friction="0.0"/>
+      <limit effort="0.0" velocity="0.0"/>
+    </joint>
+  </xacro:if>
+
+  <!-- Load GNSS model -->
+  <xacro:if value="$(arg use_gnss)">
+    <xacro:include filename="$(find vector_description)/urdf/robots/common/fp_vision_rtk2.urdf.xacro" />
+    <xacro:vision_rtk2 parent="base_link" name="vrtk">
+      <origin xyz="$(arg gnss_position)" rpy="$(arg gnss_orientation)"/>
+    </xacro:vision_rtk2>
+  </xacro:if>
+
+  <!-- Load Lidar model -->
+  <xacro:if value="$(arg use_lidar)">
+    <xacro:include filename="$(find vector_description)/urdf/robots/common/livox_mid360.urdf.xacro" />
+    <xacro:livox_mid360 parent="base_link" name="livox" hz="10" min_range="0.1" use_sim_tf="$(arg use_sim_tf)">
+      <origin xyz="$(arg lidar_position)" rpy="$(arg lidar_orientation)"/>
+    </xacro:livox_mid360>
+  </xacro:if>
+
+  <gazebo>
+    <plugin name="ignition::gazebo::systems::JointStatePublisher" filename="ignition-gazebo-joint-state-publisher-system">
+      <topic>joint_states</topic>
+      <joint_name>right_wheel_joint</joint_name>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>back_left_wheel_joint</joint_name>
+      <joint_name>back_right_wheel_joint</joint_name>
+      <xacro:if value="${robot_type_property != 'WD_4_4'}">
+        <joint_name>back_left_suspension_joint</joint_name>
+        <joint_name>back_right_suspension_joint</joint_name>
+        <joint_name>back_left_support_joint</joint_name>
+        <joint_name>back_right_support_joint</joint_name>
+      </xacro:if>
+      <xacro:if value="${robot_type_property == 'WD_4_4'}">
+        <joint_name>back_left_wheel_steer_joint</joint_name>
+        <joint_name>back_right_wheel_steer_joint</joint_name>
+        <joint_name>linear_actuator_joint</joint_name>
+      </xacro:if>
+      <xacro:if value="${use_mower_property}">
+        <joint_name>left_mowing_motor_joint</joint_name>
+        <joint_name>middle_mowing_motor_joint</joint_name>
+        <joint_name>right_mowing_motor_joint</joint_name>
+        <joint_name>obstacle_mowing_motor_joint</joint_name>
+        <joint_name>mower_front_left_wheel_joint</joint_name>
+        <joint_name>mower_front_right_wheel_joint</joint_name>
+      </xacro:if>
+    </plugin>
+  </gazebo>
+</robot>

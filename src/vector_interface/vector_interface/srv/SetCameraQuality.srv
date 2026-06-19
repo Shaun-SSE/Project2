@@ -1,0 +1,15 @@
+# Camera position index in the video client
+uint8 POSITION_FRONT = 0
+uint8 POSITION_REAR = 1
+uint8 position
+
+# Quality profile of the camera
+uint8 QUALITY_ULTRA_LOW = 0
+uint8 QUALITY_LOW = 1
+uint8 QUALITY_MEDIUM = 2
+uint8 QUALITY_HIGH = 3
+uint8 QUALITY_ULTRA_HIGH = 4
+uint8 quality
+---
+bool success
+string message

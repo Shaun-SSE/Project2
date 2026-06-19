@@ -1,0 +1,6 @@
+bool resume_on_full_charge
+int64 dock_id
+---
+bool success
+string message
+int64 selected_dock_id

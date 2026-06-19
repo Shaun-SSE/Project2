@@ -1,0 +1,148 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!--
+    Hitch system: arms, attachment points, rotator, and all related joints.
+    Expects the following properties to be defined in the including file:
+      - left_hitch_joint_x/y/z
+      - right_hitch_joint_x/y/z
+      - left_arm_attachment_joint_x/y/z
+      - right_arm_attachment_joint_x/y/z
+      - hitch_joint_x/y/z
+      - hitch_joint_rotator_x/y/z
+
+    Parameters:
+      - left_hitch_mesh:  full file:// path to the left hitch arm mesh
+      - right_hitch_mesh: full file:// path to the right hitch arm mesh
+  -->
+  <xacro:macro name="hitch_system" params="left_hitch_mesh right_hitch_mesh">
+
+    <!-- LINKS -->
+    <link name="left_hitch_arm">
+      <inertial>
+        <mass value="1.0"/>
+        <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0.0" iyz="0.0" ixz="0.0"/>
+      </inertial>
+      <visual>
+        <geometry>
+          <mesh filename="${left_hitch_mesh}" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="silver"/>
+        <origin xyz="0 0 0" rpy="1.57 0 0"/> 
+      </visual>
+      <collision>
+        <geometry>
+          <mesh filename="${left_hitch_mesh}" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <link name="right_hitch_arm">
+      <inertial>
+        <mass value="1.0"/>
+        <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0.0" iyz="0.0" ixz="0.0"/>
+      </inertial>
+      <visual>
+        <geometry>
+          <mesh filename="${right_hitch_mesh}" scale="0.001 0.001 0.001"/>
+        </geometry>
+        <material name="silver"/>
+        <origin xyz="0 0 0" rpy="1.57 0 0"/> 
+      </visual>
+      <collision>
+        <geometry>
+          <mesh filename="${right_hitch_mesh}" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <link name="right_arm_attachment_point">
+      <inertial>
+        <mass value="1.0"/>
+        <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0.0" iyz="0.0" ixz="0.0"/>
+        <origin xyz="0 0 0.46" rpy="0 0 0"/>
+      </inertial>
+    </link>
+
+    <link name="left_arm_attachment_point">
+      <inertial>
+        <mass value="1.0"/>
+        <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0.0" iyz="0.0" ixz="0.0"/>
+        <origin xyz="0 0 0.46" rpy="0 0 0"/>
+      </inertial>
+    </link>
+
+    <link name="hitch_position">
+      <inertial>
+        <mass value="1.0"/>
+        <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0.0" iyz="0.0" ixz="0.0"/>
+        <origin xyz="0 0 0.46" rpy="0 0 0"/>
+      </inertial>
+    </link>
+
+    <link name="hitch_joint_rotator">
+      <inertial>
+        <mass value="1.0"/>
+        <inertia ixx="0.01" iyy="0.01" izz="0.01" ixy="0.0" iyz="0.0" ixz="0.0"/>
+        <origin xyz="0.0 0.0 0.46" rpy="0 0 0"/>
+      </inertial>
+    </link>
+
+    <!-- JOINTS -->
+    <joint name="hitch_joint_rotator_joint" type="fixed">
+      <origin xyz="${hitch_joint_rotator_x} ${hitch_joint_rotator_y} ${hitch_joint_rotator_z}" rpy="0 -0.3 0"/>
+      <parent link="base_link"/>
+      <child link="hitch_joint_rotator"/>
+      <axis xyz="0.0 1.0 0.0"/>
+      <dynamics damping="100.0" friction="0.0"/>
+      <limit effort="0.0" velocity="0.0"/>
+    </joint>
+
+    <joint name="hitch_joint" type="fixed">
+      <origin xyz="${hitch_joint_x} ${hitch_joint_y} 0.0" rpy="0 0.0 0"/>
+      <parent link="hitch_joint_rotator"/>
+      <child link="hitch_position"/>
+      <axis xyz="0.0 1.0 0.0"/>
+      <dynamics damping="100.0" friction="0.0"/>
+      <limit effort="0.0" velocity="0.0"/>
+    </joint>
+
+    <joint name="right_hitch_joint" type="fixed">
+      <mimic joint="hitch_joint_rotator_joint" multiplier="1.0" offset="1"/>
+      <origin xyz="${right_hitch_joint_x} ${right_hitch_joint_y} ${right_hitch_joint_z}" rpy="0.0 0.0 0.0"/> 
+      <parent link="base_link"/>
+      <child link="right_hitch_arm"/>
+      <axis xyz="0.0 1.0 0.0"/>
+      <dynamics damping="100.0" friction="0.0"/>
+      <limit effort="0.0" velocity="0.0"/>
+    </joint>
+
+    <joint name="right_arm_attachment_joint" type="fixed">
+      <parent link="right_hitch_arm"/>
+      <child link="right_arm_attachment_point"/>
+      <origin xyz="${right_arm_attachment_joint_x} ${right_arm_attachment_joint_y} ${right_arm_attachment_joint_z}" rpy="0.0 0.0 0.0"/>
+      <dynamics damping="100.0" friction="0.0"/>
+      <limit effort="0.0" velocity="0.0"/>
+    </joint>
+
+    <joint name="left_arm_attachment_joint" type="fixed">
+      <parent link="left_hitch_arm"/>
+      <child link="left_arm_attachment_point"/>
+      <origin xyz="${left_arm_attachment_joint_x} ${left_arm_attachment_joint_y} ${left_arm_attachment_joint_z}" rpy="0.0 0.0 0.0"/>
+      <dynamics damping="100.0" friction="0.0"/>
+      <limit effort="0.0" velocity="0.0"/>
+    </joint>
+
+    <joint name="left_hitch_joint" type="fixed">
+      <mimic joint="hitch_joint_rotator_joint" multiplier="1.0" offset="0"/> 
+      <origin xyz="${left_hitch_joint_x} ${left_hitch_joint_y} ${left_hitch_joint_z}" rpy="0.0 0.0 0.0"/> 
+      <parent link="base_link"/>
+      <child link="left_hitch_arm"/>
+      <axis xyz="0.0 1.0 0.0"/>
+      <dynamics damping="100.0" friction="0.0"/>
+      <limit effort="0.0" velocity="0.0"/>
+    </joint>
+
+  </xacro:macro>
+
+</robot>

@@ -1,0 +1,321 @@
+=== RUNNER COMMANDS ===
+def run_fast_lio1_bag_only(result_dir, source_cmd):
+    print("\n==============================")
+    print("RUN 1: FAST-LIO1 from bag only")
+    print("==============================")
+
+    run_bag(
+        cloud_mode="raw",
+        include_topics=[
+            "/fast_limo/odometry",
+            "/fixposition/odometry_enu",
+            "/vector_robot_controller/odom",
+        ],
+        result_dir=result_dir,
+        source_cmd=source_cmd,
+        log_name="bag_fast_lio1.log",
+    )
+
+
+def run_fast_lio2_visual(result_dir, source_cmd, fastlio_config, startup_wait):
+    print("\n==============================")
+    print("RUN 2: FAST-LIO2 live with RViz")
+    print("==============================")
+
+    method = run_shell(
+        "ros2 launch fast_lio mapping.launch.py "
+        f"config_file:={fastlio_config} "
+        "rviz:=true",
+        source_cmd,
+        os.path.join(result_dir, "fast_lio2_node_visual.log"),
+    )
+
+    print(f"Waiting {startup_wait} s for FAST-LIO2 + RViz startup...")
+    time.sleep(startup_wait)
+
+    run_bag(
+        cloud_mode="fastlio2",
+        include_topics=[
+            "/livox/lidar",
+            "/livox/imu",
+            "/fixposition/odometry_enu",
+            "/vector_robot_controller/odom",
+        ],
+        result_dir=result_dir,
+        source_cmd=source_cmd,
+        log_name="bag_fast_lio2.log",
+    )
+
+    stop_process(method, "FAST-LIO2 + RViz", timeout=15)
+
+
+def run_kiss_visual(result_dir, source_cmd, startup_wait):
+    print("\n==============================")
+    print("RUN 3: KISS-ICP live with visualization")
+    print("==============================")
+
+    static_tf = run_shell(
+        "ros2 run tf2_ros static_transform_publisher "
+        "0 0 0 0 0 0 base_link livox_lidar",
+        source_cmd,
+        os.path.join(result_dir, "kiss_static_tf.log"),
+    )
+
+    time.sleep(2)
+
+    method = run_shell(
+        "ros2 launch kiss_icp odometry.launch.py "
+        "topic:=/livox/lidar "
+        "visualize:=true "
+        "use_sim_time:=false "
+        "base_frame:=base_link "
+        "lidar_odom_frame:=map "
+        "publish_odom_tf:=true "
+        "invert_odom_tf:=false",
+        source_cmd,
+        os.path.join(result_dir, "kiss_node_visual.log"),
+    )
+
+    print(f"Waiting {startup_wait} s for KISS + visualization startup...")
+    time.sleep(startup_wait)
+
+    run_bag(
+        cloud_mode="raw",
+        include_topics=[
+            "/livox/lidar",
+            "/fixposition/odometry_enu",
+            "/vector_robot_controller/odom",
+        ],
+        result_dir=result_dir,
+        source_cmd=source_cmd,
+        log_name="bag_kiss.log",
+    )
+
+    stop_process(method, "KISS-ICP + visualization", timeout=15)
+    stop_process(static_tf, "KISS static TF", timeout=5)
+
+
+def run_lio_sam_visual(result_dir, source_cmd, startup_wait):
+    print("\n==============================")
+    print("RUN 4: LIO-SAM live with its normal launch/RViz")
+    print("==============================")
+
+    method = run_shell(
+        "ros2 launch lio_sam run.launch.py",
+        source_cmd,
+        os.path.join(result_dir, "lio_sam_node_visual.log"),
+    )
+
+    print(f"Waiting {startup_wait} s for LIO-SAM + RViz startup...")
+    time.sleep(startup_wait)
+
+    run_bag(
+        cloud_mode="liosam",
+        include_topics=[
+            "/livox/lidar",
+            "/livox/imu",
+            "/fixposition/odometry_enu",
+            "/vector_robot_controller/odom",
+        ],
+        result_dir=result_dir,
+        source_cmd=source_cmd,
+        log_name="bag_lio_sam.log",
+    )
+
+    stop_process(method, "LIO-SAM + RViz", timeout=20)
+
+=== FAST-LIO2 CONFIG FILE LOCATIONS ===
+/home/cedric/proj2_ws/Project2/install/fast_lio/share/fast_lio/config/emmen_mid360.yaml
+/home/cedric/proj2_ws/Project2/src/FAST_LIO_ROS2/config/emmen_mid360.yaml
+
+=== FAST-LIO2 CONFIG VALUES ===
+4:        point_filter_num: 4
+5:        max_iteration: 6
+6:        filter_size_surf: 0.5
+7:        filter_size_map: 0.5
+8:        cube_side_length: 1000.0
+13:            lid_topic:  "/livox/lidar"
+14:            imu_topic:  "/livox/imu"
+21:            scan_line:  4
+22:            blind: 0.5
+23:            timestamp_unit: 3
+
+=== KISS LAUNCH/CONFIG FILES ===
+src/kiss-icp/ros/launch/odometry.launch.py
+src/kiss-icp/ros/config/config.yaml
+src/kiss-icp/.pre-commit-config.yaml
+src/kiss-icp/.cmake-format.yaml
+src/kiss-icp/config/basic.yaml
+src/kiss-icp/config/advanced.yaml
+
+=== KISS LAUNCH ARGUMENTS ===
+src/kiss-icp/ros/launch/odometry.launch.py:30:    LaunchConfiguration,
+src/kiss-icp/ros/launch/odometry.launch.py:39:default_config_file = os.path.join(
+src/kiss-icp/ros/launch/odometry.launch.py:40:    get_package_share_directory(PACKAGE_NAME), "config", "config.yaml"
+src/kiss-icp/ros/launch/odometry.launch.py:45:    use_sim_time = LaunchConfiguration("use_sim_time", default="true")
+src/kiss-icp/ros/launch/odometry.launch.py:47:    # ROS configuration
+src/kiss-icp/ros/launch/odometry.launch.py:48:    pointcloud_topic = LaunchConfiguration("topic")
+src/kiss-icp/ros/launch/odometry.launch.py:49:    visualize = LaunchConfiguration("visualize", default="true")
+src/kiss-icp/ros/launch/odometry.launch.py:52:    bagfile = LaunchConfiguration("bagfile", default="")
+src/kiss-icp/ros/launch/odometry.launch.py:54:    # tf tree configuration, these are the likely parameters to change and nothing else
+src/kiss-icp/ros/launch/odometry.launch.py:55:    base_frame = LaunchConfiguration("base_frame", default="")  # (base_link/base_footprint)
+src/kiss-icp/ros/launch/odometry.launch.py:56:    lidar_odom_frame = LaunchConfiguration("lidar_odom_frame", default="odom_lidar")
+src/kiss-icp/ros/launch/odometry.launch.py:57:    publish_odom_tf = LaunchConfiguration("publish_odom_tf", default=True)
+src/kiss-icp/ros/launch/odometry.launch.py:58:    invert_odom_tf = LaunchConfiguration("invert_odom_tf", default=True)
+src/kiss-icp/ros/launch/odometry.launch.py:60:    position_covariance = LaunchConfiguration("position_covariance", default=0.1)
+src/kiss-icp/ros/launch/odometry.launch.py:61:    orientation_covariance = LaunchConfiguration("orientation_covariance", default=0.1)
+src/kiss-icp/ros/launch/odometry.launch.py:63:    config_file = LaunchConfiguration("config_file", default=default_config_file)
+src/kiss-icp/ros/launch/odometry.launch.py:72:            ("pointcloud_topic", pointcloud_topic),
+src/kiss-icp/ros/launch/odometry.launch.py:76:                # ROS node configuration
+src/kiss-icp/ros/launch/odometry.launch.py:77:                "base_frame": base_frame,
+src/kiss-icp/ros/launch/odometry.launch.py:78:                "lidar_odom_frame": lidar_odom_frame,
+src/kiss-icp/ros/launch/odometry.launch.py:87:            config_file,
+src/kiss-icp/ros/config/config.yaml:1:# NOTE: Please note that this is just an example of the advanced configuration for the KISS-ICP
+src/kiss-icp/ros/config/config.yaml:9:    # base_frame: ""
+src/kiss-icp/ros/config/config.yaml:10:    # lidar_odom_frame: "odom_lidar"
+src/kiss-icp/ros/CMakeLists.txt:72:install(DIRECTORY launch rviz config DESTINATION share/${PROJECT_NAME}/)
+src/kiss-icp/ros/README.md:15:The only required argument to provide is the **topic name** so KISS-ICP knows which PointCloud2 to process:
+src/kiss-icp/ros/README.md:18:ros2 launch kiss_icp odometry.launch.py bagfile:=<path_to_rosbag> topic:=<topic_name>
+src/kiss-icp/ros/README.md:24:ros2 launch kiss_icp odometry.launch.py topic:=<topic_name>
+src/kiss-icp/ros/README.md:33:A preconfigured Rviz2 window is launched by default. To disable it, you can set the `visualize` launch argument to `false`:
+src/kiss-icp/ros/README.md:35:ros2 launch kiss_icp odometry.launch.py topic:=<topic_name> visualize:=false
+src/kiss-icp/ros/README.md:40:The parameters for the KISS-ICP algorithm itself are written in a yaml configuration file. They are meant to be set before launching the node. An **example** yaml file is given in config/config.yaml. The file parsed by default is located in the share directory of the kiss_icp package (in your workspace that would be `install/kiss_icp/share/kiss_icp/config/config.yaml`), but any file path can be provided with the `config_file` launch argument, e.g.: `ros2 launch kiss_icp odometry.launch.py config_file:=/path/to/my/config_file.yaml`.
+src/kiss-icp/ros/README.md:43:* `base_frame`
+src/kiss-icp/ros/README.md:44:* `lidar_odom_frame`
+src/kiss-icp/ros/README.md:52:ros2 launch kiss_icp odometry.launch.py topic:=<topic_name> <parameter_name>:=<parameter_value>
+src/kiss-icp/ros/README.md:56:ros2 launch kiss_icp odometry.launch.py topic:=/lidar/points base_frame:=lidar_cloud
+src/kiss-icp/ros/README.md:58:Note that if you set the ROS-related parameters in the yaml configuration file and via command-line, the values in the yaml file will be selected in the end.
+src/kiss-icp/ros/src/OdometryServer.hpp:49:    /// config object)
+src/kiss-icp/ros/src/OdometryServer.hpp:50:    void initializeParameters(kiss_icp::pipeline::KISSConfig &config);
+src/kiss-icp/ros/src/OdometryServer.hpp:90:    std::string lidar_odom_frame_{"odom_lidar"};
+src/kiss-icp/ros/src/OdometryServer.hpp:91:    std::string base_frame_{};
+src/kiss-icp/ros/src/OdometryServer.cpp:79:    kiss_icp::pipeline::KISSConfig config;
+src/kiss-icp/ros/src/OdometryServer.cpp:80:    initializeParameters(config);
+src/kiss-icp/ros/src/OdometryServer.cpp:83:    kiss_icp_ = std::make_unique<kiss_icp::pipeline::KissICP>(config);
+src/kiss-icp/ros/src/OdometryServer.cpp:87:        "pointcloud_topic", rclcpp::SensorDataQoS(),
+src/kiss-icp/ros/src/OdometryServer.cpp:112:void OdometryServer::initializeParameters(kiss_icp::pipeline::KISSConfig &config) {
+src/kiss-icp/ros/src/OdometryServer.cpp:115:    base_frame_ = declare_parameter<std::string>("base_frame", base_frame_);
+src/kiss-icp/ros/src/OdometryServer.cpp:116:    RCLCPP_INFO(this->get_logger(), "\tBase frame: %s", base_frame_.c_str());
+src/kiss-icp/ros/src/OdometryServer.cpp:117:    lidar_odom_frame_ = declare_parameter<std::string>("lidar_odom_frame", lidar_odom_frame_);
+src/kiss-icp/ros/src/OdometryServer.cpp:118:    RCLCPP_INFO(this->get_logger(), "\tLiDAR odometry frame: %s", lidar_odom_frame_.c_str());
+src/kiss-icp/ros/src/OdometryServer.cpp:130:    config.max_range = declare_parameter<double>("data.max_range", config.max_range);
+src/kiss-icp/ros/src/OdometryServer.cpp:131:    RCLCPP_INFO(this->get_logger(), "\tMax range: %.2f", config.max_range);
+src/kiss-icp/ros/src/OdometryServer.cpp:132:    config.min_range = declare_parameter<double>("data.min_range", config.min_range);
+src/kiss-icp/ros/src/OdometryServer.cpp:133:    RCLCPP_INFO(this->get_logger(), "\tMin range: %.2f", config.min_range);
+src/kiss-icp/ros/src/OdometryServer.cpp:134:    config.deskew = declare_parameter<bool>("data.deskew", config.deskew);
+src/kiss-icp/ros/src/OdometryServer.cpp:135:    RCLCPP_INFO(this->get_logger(), "\tDeskew: %d", config.deskew);
+src/kiss-icp/ros/src/OdometryServer.cpp:136:    config.voxel_size = declare_parameter<double>("mapping.voxel_size", config.max_range / 100.0);
+src/kiss-icp/ros/src/OdometryServer.cpp:137:    RCLCPP_INFO(this->get_logger(), "\tVoxel size: %.2f", config.voxel_size);
+src/kiss-icp/ros/src/OdometryServer.cpp:138:    config.max_points_per_voxel =
+src/kiss-icp/ros/src/OdometryServer.cpp:139:        declare_parameter<int>("mapping.max_points_per_voxel", config.max_points_per_voxel);
+src/kiss-icp/ros/src/OdometryServer.cpp:140:    RCLCPP_INFO(this->get_logger(), "\tMax points per voxel: %d", config.max_points_per_voxel);
+src/kiss-icp/ros/src/OdometryServer.cpp:141:    config.initial_threshold =
+src/kiss-icp/ros/src/OdometryServer.cpp:142:        declare_parameter<double>("adaptive_threshold.initial_threshold", config.initial_threshold);
+src/kiss-icp/ros/src/OdometryServer.cpp:143:    RCLCPP_INFO(this->get_logger(), "\tInitial threshold: %.2f", config.initial_threshold);
+src/kiss-icp/ros/src/OdometryServer.cpp:144:    config.min_motion_th =
+src/kiss-icp/ros/src/OdometryServer.cpp:145:        declare_parameter<double>("adaptive_threshold.min_motion_th", config.min_motion_th);
+src/kiss-icp/ros/src/OdometryServer.cpp:146:    RCLCPP_INFO(this->get_logger(), "\tMin motion threshold: %.2f", config.min_motion_th);
+src/kiss-icp/ros/src/OdometryServer.cpp:147:    config.max_num_iterations =
+src/kiss-icp/ros/src/OdometryServer.cpp:148:        declare_parameter<int>("registration.max_num_iterations", config.max_num_iterations);
+src/kiss-icp/ros/src/OdometryServer.cpp:149:    RCLCPP_INFO(this->get_logger(), "\tMax number of iterations: %d", config.max_num_iterations);
+src/kiss-icp/ros/src/OdometryServer.cpp:150:    config.convergence_criterion = declare_parameter<double>("registration.convergence_criterion",
+src/kiss-icp/ros/src/OdometryServer.cpp:151:                                                             config.convergence_criterion);
+src/kiss-icp/ros/src/OdometryServer.cpp:152:    RCLCPP_INFO(this->get_logger(), "\tConvergence criterion: %.2f", config.convergence_criterion);
+src/kiss-icp/ros/src/OdometryServer.cpp:153:    config.max_num_threads =
+src/kiss-icp/ros/src/OdometryServer.cpp:154:        declare_parameter<int>("registration.max_num_threads", config.max_num_threads);
+src/kiss-icp/ros/src/OdometryServer.cpp:155:    RCLCPP_INFO(this->get_logger(), "\tMax number of threads: %d", config.max_num_threads);
+src/kiss-icp/ros/src/OdometryServer.cpp:156:    if (config.max_range < config.min_range) {
+src/kiss-icp/ros/src/OdometryServer.cpp:159:        config.min_range = 0.0;
+src/kiss-icp/ros/src/OdometryServer.cpp:186:    const auto egocentric_estimation = (base_frame_.empty() || base_frame_ == cloud_frame_id);
+src/kiss-icp/ros/src/OdometryServer.cpp:187:    const auto moving_frame = egocentric_estimation ? cloud_frame_id : base_frame_;
+src/kiss-icp/ros/src/OdometryServer.cpp:190:        const Sophus::SE3d cloud2base = LookupTransform(base_frame_, cloud_frame_id, tf2_buffer_);
+src/kiss-icp/ros/src/OdometryServer.cpp:200:            transform_msg.child_frame_id = lidar_odom_frame_;
+src/kiss-icp/ros/src/OdometryServer.cpp:203:            transform_msg.header.frame_id = lidar_odom_frame_;
+src/kiss-icp/ros/src/OdometryServer.cpp:213:    odom_msg.header.frame_id = lidar_odom_frame_;
+src/kiss-icp/ros/src/OdometryServer.cpp:234:    local_map_header.frame_id = lidar_odom_frame_;
+src/kiss-icp/.pre-commit-config.yaml:9:    -   id: check-yaml
+src/kiss-icp/.pre-commit-config.yaml:19:        args: [--config=python/pyproject.toml]
+src/kiss-icp/eval/newer_college.ipynb:118:    "        self.topic = \"/os1_cloud_node/points\"\n",
+src/kiss-icp/eval/newer_college.ipynb:132:    "            self.n_scans += bag.get_message_count(topic_filters=self.topic)\n",
+src/kiss-icp/eval/newer_college.ipynb:135:    "        self.msgs = self.bag.read_messages(topics=[self.topic])\n",
+src/kiss-icp/eval/newer_college.ipynb:148:    "            self.msgs = self.bag.read_messages(topics=[self.topic])\n",
+src/kiss-icp/python/kiss_icp/tools/cmd.py:42:    metadata.yaml file, we need to change the Path specifed by the user.
+src/kiss-icp/python/kiss_icp/tools/cmd.py:45:        if data.name == "metadata.yaml":
+src/kiss-icp/python/kiss_icp/tools/cmd.py:54:        if (data / "metadata.yaml").exists():
+src/kiss-icp/python/kiss_icp/tools/cmd.py:55:            # a directory with a metadata.yaml must be a ROS2 bagfile
+src/kiss-icp/python/kiss_icp/tools/cmd.py:105:# Process a given [bold]ROS1/ROS2 [/bold]rosbag file (directory:open_file_folder:, ".bag":page_facing_up:, or "metadata.yaml":page_facing_up:)
+src/kiss-icp/python/kiss_icp/tools/cmd.py:117:# To change single config parameters on-the-fly, you can export them beforehand:
+src/kiss-icp/python/kiss_icp/tools/cmd.py:138:    config: Optional[Path] = typer.Option(
+src/kiss-icp/python/kiss_icp/tools/cmd.py:140:        "--config",
+src/kiss-icp/python/kiss_icp/tools/cmd.py:143:        help="[Optional] Path to the configuration file",
+src/kiss-icp/python/kiss_icp/tools/cmd.py:161:    topic: Optional[str] = typer.Option(
+src/kiss-icp/python/kiss_icp/tools/cmd.py:163:        "--topic",
+src/kiss-icp/python/kiss_icp/tools/cmd.py:224:            topic=topic,
+src/kiss-icp/python/kiss_icp/tools/cmd.py:227:        config=config,
+src/kiss-icp/python/kiss_icp/kiss_icp.py:25:from kiss_icp.config import KISSConfig
+src/kiss-icp/python/kiss_icp/kiss_icp.py:34:    def __init__(self, config: KISSConfig):
+src/kiss-icp/python/kiss_icp/kiss_icp.py:37:        self.config = config
+src/kiss-icp/python/kiss_icp/kiss_icp.py:38:        self.adaptive_threshold = get_threshold_estimator(self.config)
+src/kiss-icp/python/kiss_icp/kiss_icp.py:39:        self.preprocessor = get_preprocessor(self.config)
+src/kiss-icp/python/kiss_icp/kiss_icp.py:40:        self.registration = get_registration(self.config)
+src/kiss-icp/python/kiss_icp/kiss_icp.py:41:        self.local_map = get_voxel_hash_map(self.config)
+src/kiss-icp/python/kiss_icp/kiss_icp.py:78:        frame_downsample = voxel_down_sample(iframe, self.config.mapping.voxel_size * 0.5)
+src/kiss-icp/python/kiss_icp/kiss_icp.py:79:        source = voxel_down_sample(frame_downsample, self.config.mapping.voxel_size * 1.5)
+src/kiss-icp/python/kiss_icp/threshold.py:25:from kiss_icp.config import KISSConfig
+src/kiss-icp/python/kiss_icp/threshold.py:29:def get_threshold_estimator(config: KISSConfig):
+src/kiss-icp/python/kiss_icp/threshold.py:30:    if config.adaptive_threshold.fixed_threshold is not None:
+src/kiss-icp/python/kiss_icp/threshold.py:31:        return FixedThreshold(config.adaptive_threshold.fixed_threshold)
+src/kiss-icp/python/kiss_icp/threshold.py:32:    return AdaptiveThreshold(config)
+src/kiss-icp/python/kiss_icp/threshold.py:47:    def __init__(self, config: KISSConfig):
+src/kiss-icp/python/kiss_icp/threshold.py:49:            initial_threshold=config.adaptive_threshold.initial_threshold,
+src/kiss-icp/python/kiss_icp/threshold.py:50:            min_motion_th=config.adaptive_threshold.min_motion_th,
+
+=== LIO-SAM CONFIG FILES ===
+src/LIO-SAM/launch/run.launch.py
+src/LIO-SAM/config/params.yaml
+src/LIO-SAM/docker-compose.yaml
+install/lio_sam/share/lio_sam/launch/run.launch.py
+install/lio_sam/share/lio_sam/config/params.yaml
+
+=== LIO-SAM SRC PARAMS ===
+5:    pointCloudTopic: "livox/lidar"                   # Point cloud data
+6:    imuTopic: "/livox/imu"                        # IMU data
+7:    odomTopic: "odometry/imu"                    # IMU pre-preintegration odometry, same frequency as IMU
+8:    gpsTopic: "odometry/gpsz"                    # GPS odometry topic from navsat, see module_navsat.launch file
+11:    lidarFrame: "livox_lidar"
+12:    baselinkFrame: "base_link"
+14:    mapFrame: "map"
+28:    N_SCAN: 4                                   # number of lidar channels (i.e., Velodyne/Ouster: 16, 32, 64, 128, Livox Horizon: 6)
+29:    Horizon_SCAN: 4000                            # lidar horizontal resolution (Velodyne:1800, Ouster:512,1024,2048, Livox Horizon: 4000)
+
+=== LIO-SAM INSTALL PARAMS ===
+5:    pointCloudTopic: "livox/lidar"                   # Point cloud data
+6:    imuTopic: "/livox/imu"                        # IMU data
+7:    odomTopic: "odometry/imu"                    # IMU pre-preintegration odometry, same frequency as IMU
+8:    gpsTopic: "odometry/gpsz"                    # GPS odometry topic from navsat, see module_navsat.launch file
+11:    lidarFrame: "livox_lidar"
+12:    baselinkFrame: "base_link"
+14:    mapFrame: "map"
+28:    N_SCAN: 4                                   # number of lidar channels (i.e., Velodyne/Ouster: 16, 32, 64, 128, Livox Horizon: 6)
+29:    Horizon_SCAN: 4000                            # lidar horizontal resolution (Velodyne:1800, Ouster:512,1024,2048, Livox Horizon: 4000)
+
+=== BAG REPUBLISHER MODES ===
+104:    def publish_clock_from_nanoseconds(self, timestamp_ns: int):
+106:        clock_msg.clock.sec = int(timestamp_ns // 1_000_000_000)
+107:        clock_msg.clock.nanosec = int(timestamp_ns % 1_000_000_000)
+112:            if self.cloud_mode == "liosam":
+113:                if field.name == "line":
+114:                    field.name = "ring"
+116:            elif self.cloud_mode == "fastlio2":
+117:                # FAST-LIO2 expects the field to remain named 'line'
+120:            if field.name == "timestamp":
+132:            topic, data, timestamp = self.reader.read_next()
+138:                start_bag_time = timestamp
+141:            bag_elapsed_from_start = (timestamp - start_bag_time) * 1e-9
+149:                start_bag_time = timestamp
+152:            bag_elapsed = (timestamp - start_bag_time) * 1e-9 / self.rate
+175:                self.publish_clock_from_nanoseconds(timestamp)
+211:        "--cloud-mode",
+212:        choices=["liosam", "fastlio2", "raw"],
+213:        default="liosam",
+214:        help="How to rename Livox PointCloud2 fields: liosam=line->ring,timestamp->time; fastlio2=keep line,timestamp->time; raw=no renaming"

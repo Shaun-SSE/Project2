@@ -1,0 +1,161 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://ros.org/wiki/xacro">
+  <xacro:macro name="livox_mid360" params=
+    "*origin parent:=base_link name tf_prefix:='' hz:=10 min_range:=0.5 max_range:=30.0 use_sim_tf:=false">
+    <xacro:property name="height" value="0.060"/>
+    <!-- 
+    The Livox driver does not publish frames like the Ouster driver,
+    Therefore we construct them ourselves using the following setup:
+      
+    base_link
+      ├── livox_sensor (main LiDAR body)
+          ├── livox_lidar (point cloud frame)
+          ├── livox_frame (IMU frame)
+     -->
+
+    <!-- Main LiDAR body -->
+    <link name="${name}_sensor">
+      <inertial>
+        <origin xyz="0 0 ${height / 2}" rpy="0 0 0" />
+        <mass value="0.265"/>
+        <!-- Inertia values taken from the Ouster sensor -->
+        <inertia ixx="0.000241148" ixy="0" ixz="0" iyy="0.000241148" iyz="0" izz="0.000264"/>
+      </inertial>
+
+      <visual>
+        <origin xyz="0 0 ${height / 2}" rpy="${-pi/2} ${pi} 0"/>
+        <geometry>
+          <!-- TODO: find a mesh with colour -->
+          <mesh filename="file://$(find vector_description)/meshes/robots/common/livox_mid360.stl" scale="0.001 0.001 0.001"/>
+        </geometry>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 ${height / 2}" rpy="0 0 0" />
+        <geometry>
+          <cylinder radius="0.04" length="${height}"/>
+        </geometry>
+      </collision>
+    </link>
+
+    <!-- Fixed joint connecting to the robot -->
+    <joint name="${name}_base_joint" type="fixed">
+      <xacro:insert_block name="origin" />
+      <parent link="${parent}"/>
+      <child link="${name}_sensor"/>
+    </joint>
+
+    <!-- LiDAR frame -->
+    <link name="${name}_lidar"/>
+    <joint name="${name}_lidar_joint" type="fixed">
+      <origin xyz="0 0 0.047" rpy="0 0 0"/>
+      <parent link="${name}_sensor"/>
+      <child link="${name}_lidar"/>
+    </joint>
+    <!-- IMU frame -->
+    <link name="${name}_frame"/>
+    <joint name="${name}_frame_joint" type="fixed">
+      <!-- IMU chip coordinates retrieved from documentation -->
+      <origin xyz="0.01100 0.02329 0.00288" rpy="0 0 0"/>
+      <parent link="${name}_sensor"/>
+      <child link="${name}_frame"/>
+    </joint>
+
+    <!-- Simulation of the LiDAR sensor -->
+    <xacro:if value="${use_sim_tf}">
+      <gazebo reference="${name}_lidar">
+        <sensor type="gpu_lidar" name="${name}_laser_livox">
+          <pose>0 0 0 0 0 0</pose>
+          <always_on>true</always_on>
+          <visualize>false</visualize>
+          <update_rate>${hz}</update_rate>
+
+          <topic>livox</topic>
+          <ignition_frame_id>${name}_lidar</ignition_frame_id>
+          <ray>
+            <scan>
+              <horizontal>
+                <samples>512</samples>
+                <resolution>1</resolution>
+                <min_angle>-${pi}</min_angle>
+                <max_angle>${pi}</max_angle>
+              </horizontal>
+              <vertical>
+                <samples>512</samples>
+                <resolution>1</resolution>
+                <min_angle>-${0.1 * pi / 180.0}</min_angle>
+                <max_angle>${50.0 * pi / 180.0}</max_angle>
+              </vertical>
+            </scan>
+            <range>
+              <min>${min_range}</min>
+              <max>${max_range}</max>
+              <resolution>0.004</resolution>
+            </range>
+            <noise>
+              <type>gaussian</type>
+              <mean>0.0</mean>
+              <stddev>0.01</stddev>
+            </noise>
+          </ray>
+        </sensor>
+      </gazebo>
+
+      <!-- IMU sensor simulation (made identical to the Ouster IMU) -->
+      <gazebo reference="${name}_frame">
+        <sensor name="${name}_frame_livox" type="imu">
+          <always_on>true</always_on>
+          <update_rate>200</update_rate>
+          <noise>
+            <type>gaussian</type>
+            <mean>0.0</mean>
+            <stddev>0.0</stddev>
+          </noise>
+          <topic>livox/imu</topic>
+          <imu>
+            <angular_velocity>
+              <x>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.0002</stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.0002</stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.0002</stddev>
+                </noise>
+              </z>
+            </angular_velocity>
+            <linear_acceleration>
+              <x>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.005</stddev>
+                </noise>
+              </x>
+              <y>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.005</stddev>
+                </noise>
+              </y>
+              <z>
+                <noise type="gaussian">
+                  <mean>0.0</mean>
+                  <stddev>0.005</stddev>
+                </noise>
+              </z>
+            </linear_acceleration>
+          </imu>
+        </sensor>
+      </gazebo>
+    </xacro:if>
+  </xacro:macro>
+</robot>
