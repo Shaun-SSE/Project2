@@ -1,7 +1,0 @@
-float32 setpoint
-bool alternate_direction
----
-bool success
-float32[] achieved
----
-float32[] actual
