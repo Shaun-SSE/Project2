@@ -1,5 +1,0 @@
-builtin_interfaces/Time stamp
-string plan_name
-int32 plan_action_index
-float64 plan_action_progress
-uint8 status

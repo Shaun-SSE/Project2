@@ -1,5 +1,0 @@
-int64 id
-string description
-geometry_msgs/PoseStamped pose
-vector_interface/TaskRequest dock_task
-vector_interface/TaskRequest undock_task
