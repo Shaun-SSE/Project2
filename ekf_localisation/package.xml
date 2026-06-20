@@ -2,7 +2,7 @@
 <package format="3">
   <name>eskf_localisation</name>
   <version>0.0.1</version>
-  <description>3D Error-State Kalman Filter for robot localisation using IMU and odometry</description>
+  <description>Extended Kalman Filter for robot localisation using IMU and odometry</description>
 
   <maintainer email="s.hogan@st.hanze.nl">masters</maintainer>
 
