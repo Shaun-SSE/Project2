@@ -1,1 +1,1 @@
-The that each member produced is under the respective branches.
+The work produced by each member can be found in their respective branches.
