@@ -1,0 +1,43 @@
+
+cff-version: 1.2.0
+message: "If you use this software or its associated research data, please cite this repository and the associated research publication."
+title: "Sensor Fusion for Improving Position Accuracy in Agricultural Robotics"
+type: software
+
+authors:
+  - given-names: "Shaun"
+    family-names: "Hogan"
+
+  - given-names: "Cédric"
+    family-names: "Busman"
+
+  - given-names: "Miraç"
+    family-names: "Ince"
+
+abstract: >
+  Research code and experimental results associated with
+  the Navion project, investigating localisation approaches
+  for autonomous agricultural robots operating in
+  GNSS-degraded environments. The repository includes
+  Extended Kalman Filter based sensor fusion, LiDAR-inertial
+  SLAM using LIO-SAM, and a comparative evaluation of
+  FAST-LIO2, KISS-ICP and LIO-SAM using real-world
+  experimental data collected in a solar park in Emmen,
+  the Netherlands.
+
+repository-code: "https://github.com/Shaun-SSE/Project2"
+
+keywords:
+  - Sensor fusion
+  - Autonomous robotics
+  - Agricultural robotics
+  - Localisation
+  - Extended Kalman Filter
+  - LiDAR
+  - SLAM
+  - GNSS
+  - Odometry
+  - Navion
+  - ROS 2
+
+version: "1.0.0"
