@@ -4,6 +4,33 @@ This folder contains modified source files for adapting LIO-SAM to the Livox MID
 
 ---
 
+## Upstream Software and Licensing
+
+The modified source files and configuration in this
+directory are derived from LIO-SAM (Tightly-coupled
+Lidar Inertial Odometry via Smoothing and Mapping).
+
+Original project:
+https://github.com/TixiaoShan/LIO-SAM
+
+Copyright (c) 2020, Tixiao Shan.
+
+The original LIO-SAM software is licensed under the
+BSD 3-Clause License. See LICENSE-LIO-SAM for the
+full licence text.
+
+Modifications were made as part of the Navion project
+to adapt LIO-SAM for use with the Livox MID360 sensor.
+
+The implementation is based on a ROS 2 version of
+LIO-SAM. The exact upstream fork and commit used
+during the research are no longer available.
+
+The original LIO-SAM licensing conditions remain
+applicable to the derived source code.
+
+---
+
 ## 1. imageProjection.cpp
 
 This file organizes raw LiDAR points into a structured range image for downstream feature extraction. Three critical changes were made for Livox compatibility.
