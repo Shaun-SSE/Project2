@@ -18,13 +18,13 @@ The project investigates three complementary approaches to improving localisatio
 
 ## Repository Structure
 
-The repository is organised into separate branches corresponding to the three lines of investigation.
+The repository is organised into separate folders corresponding to the three lines of investigation.
 
-| Branch | Description |
+| Folder | Description |
 |---|---|
-| [shaun](https://github.com/Shaun-SSE/Project2/tree/shaun) | Extended Kalman Filter based localisation and sensor fusion. |
-| [mirac](https://github.com/Shaun-SSE/Project2/tree/mirac) | LIO-SAM implementation, adaptation and evaluation. |
-| [cedric](https://github.com/Shaun-SSE/Project2/tree/cedric) | Comparative evaluation of FAST-LIO2, KISS-ICP and LIO-SAM, including reference uncertainty analysis. |
+| [ekf](https://github.com/felipenmartins/NAVION_Project/ekf) | Extended Kalman Filter based localisation and sensor fusion. |
+| [lio_sam](https://github.com/felipenmartins/NAVION_Project/lio_sam) | LIO-SAM implementation, adaptation and evaluation. |
+| [lidar_comparison](https://github.com/felipenmartins/NAVION_Project/lidar_comparison) | Comparative evaluation of FAST-LIO2, KISS-ICP and LIO-SAM, including reference uncertainty analysis. |
 
 ### Extended Kalman Filter
 
@@ -66,13 +66,13 @@ The implementations and evaluation tools make use of several external software f
 - Pandas
 - Matplotlib
 
-Software requirements and dependencies vary between the individual research branches.
+Software requirements and dependencies vary between the individual folders.
 
 Third-party software remains subject to its respective licensing terms.
 
 ## Data Availability
 
-Experimental results, processed research data, analysis scripts and supporting materials are available within the respective research branches.
+Experimental results, analysis scripts and supporting materials are available within the respective folders.
 
 A versioned archive of the research materials will be made available through Zenodo to support long-term accessibility and academic citation.
 
