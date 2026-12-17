@@ -1,0 +1,21 @@
+{
+  "name": "robot-localisation-windows",
+  "dockerComposeFile": [
+    "../docker/docker-compose.yml",
+    "../docker/docker-compose.windows.yml"
+  ],
+  "service": "ros",
+  "workspaceFolder": "/workspaces/robot-localisation",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-iot.vscode-ros",
+        "ms-python.python",
+        "ms-vscode.cpptools",
+        "ms-azuretools.vscode-docker"
+      ]
+    }
+  },
+  "postCreateCommand": "rosdep update && /bin/bash -lc 'source /opt/ros/jazzy/setup.bash && rosdep install --from-paths src --ignore-src -r -y || true'",
+  "remoteUser": "root"
+}
