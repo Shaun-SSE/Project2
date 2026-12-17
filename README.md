@@ -76,6 +76,10 @@ Experimental results, analysis scripts and supporting materials are available wi
 
 A versioned archive of the research materials will be made available through Zenodo to support long-term accessibility and academic citation.
 
+## Authors
+
+Code and data analysis made by the master students Shaun Hogan, Cédric Busman, and Miraç Ince when working on the NAVION project at Hanze University of Applied Sciences.
+
 ## Licensing
 
 The original source code developed by the project contributors is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
