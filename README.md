@@ -90,4 +90,4 @@ Citation metadata is provided in the `CITATION.cff` file.
 
 This research was conducted within the Navion project.
 
-The authors gratefully acknowledge Vector Machines and the project partners for their support and provision of experimental resources.
+The authors gratefully acknowledge [Vector Machines](https://vectormachines.nl/) and the project partners for their support and provision of experimental resources.
