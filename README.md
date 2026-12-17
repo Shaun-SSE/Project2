@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository contains the research code, experimental results and supporting materials associated with the paper *Sensor Fusion for Improving Position Accuracy in Agricultural Robotics*, conducted within the Navion project.
+This repository contains the research code, experimental results and supporting materials associated with the paper *Towards GNSS-Independent Localization of Agricultural Field Robots: An Experimental Comparison of EKF-Based Sensor Fusion and LiDAR-Inertial Odometry in a Solar Park*, conducted within the NAVION project at Hanze University of Applied Sciences, the Netherlands.
 
 The research investigates localisation approaches for autonomous agricultural and land maintenance robots operating in environments where Global Navigation Satellite System (GNSS) positioning is intermittent or degraded, such as solar parks and greenhouses.
 
@@ -51,13 +51,17 @@ The results demonstrate the potential of LiDAR-inertial odometry for GNSS-indepe
 
 The implementations and evaluation tools make use of several external software frameworks and libraries, including:
 
-- ROS 2
+- ROS 2 Jazzy
 - Gazebo
 - LIO-SAM
-- FAST-LIO2
-- KISS-ICP
+- fast_lio2
+- FAST_LIO_ROS2
+- kiss-icp
 - GTSAM
+- Livox-SDK2
+- livox_ros_driver2
 - Point Cloud Library (PCL)
+- fixposition_driver
 - NumPy
 - Pandas
 - Matplotlib
