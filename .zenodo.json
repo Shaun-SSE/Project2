@@ -1,0 +1,22 @@
+{
+  "upload_type": "software",
+  "title": "NAVION localization code: EKF sensor fusion and LiDAR-inertial odometry for an autonomous mower in a solar park",
+  "version": "1.0.0",
+  "description": "Research code for the article 'Towards GNSS-Independent Localization of Agricultural Field Robots: An Experimental Comparison of EKF-Based Sensor Fusion and LiDAR-Inertial Odometry in a Solar Park'. It contains a loosely coupled EKF (folder ekf), the corrections and evaluation scripts for LIO-SAM (lio_sam), and the comparison pipeline for FAST-LIO2, KISS-ICP and LIO-SAM against a Fixposition GNSS/INS reference (lidar_comparison). The dataset recorded by Vector Machines is not included.",
+  "access_right": "open",
+  "license": "mit",
+  "creators": [
+    {"name": "Hogan, Shaun", "affiliation": "master student at Hanze University of Applied Sciences"},
+    {"name": "Busman, Cédric", "affiliation": "master student at Hanze University of Applied Sciences"},
+    {"name": "Ince, Miraç", "affiliation": "master student at Hanze University of Applied Sciences"}
+  ],
+  "contributors": [
+    {"name": "Martins, Felipe N.", "orcid": "0000-0003-1032-6162", "affiliation": "Hanze University of Applied Sciences", "type": "Supervisor"},
+    {"name": "Zeinstra, Chris", "orcid": "0000-0002-8245-561X", "affiliation": "Hanze University of Applied Sciences", "type": "Supervisor"},
+    {"name": "Groenboom, Rix", "orcid": "0000-0003-0548-5695", "affiliation": "Hanze University of Applied Sciences", "type": "ProjectLeader"},
+    {"name": "Wörtche, Heinrich", "orcid": "0000-0003-2263-0495", "affiliation": "Hanze University of Applied Sciences", "type": "ProjectLeader"},
+    {"name": "van de Westeringh, Nick", "affiliation": "Aigronick", "type": "DataCollector"}
+  ],
+  "keywords": ["sensor fusion", "extended Kalman filter", "LiDAR-inertial odometry", "LIO-SAM", "FAST-LIO2", "KISS-ICP", "GNSS-denied localization", "agricultural robotics", "solar park", "ROS 2"],
+  "notes": "Developed within the NAVION: Navigation Beyond Limits project (EFRO-0143), co-financed by the European Union through the European Regional Development Fund (ERDF), EFRO 2021-2027 Northern Netherlands programme, administered by SNN."
+}

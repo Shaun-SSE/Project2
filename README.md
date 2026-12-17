@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository contains the research code, experimental results and supporting materials associated with the paper *Sensor Fusion for Improving Position Accuracy in Agricultural Robotics*, conducted within the Navion project.
+This repository contains the research code, experimental results and supporting materials associated with the paper *Towards GNSS-Independent Localization of Agricultural Field Robots: An Experimental Comparison of EKF-Based Sensor Fusion and LiDAR-Inertial Odometry in a Solar Park*, conducted within the NAVION project at Hanze University of Applied Sciences, the Netherlands.
 
 The research investigates localisation approaches for autonomous agricultural and land maintenance robots operating in environments where Global Navigation Satellite System (GNSS) positioning is intermittent or degraded, such as solar parks and greenhouses.
 
@@ -18,13 +18,13 @@ The project investigates three complementary approaches to improving localisatio
 
 ## Repository Structure
 
-The repository is organised into separate branches corresponding to the three lines of investigation.
+The repository is organised into separate folders corresponding to the three lines of investigation.
 
-| Branch | Description |
+| Folder | Description |
 |---|---|
-| [shaun](https://github.com/Shaun-SSE/Project2/tree/shaun) | Extended Kalman Filter based localisation and sensor fusion. |
-| [mirac](https://github.com/Shaun-SSE/Project2/tree/mirac) | LIO-SAM implementation, adaptation and evaluation. |
-| [cedric](https://github.com/Shaun-SSE/Project2/tree/cedric) | Comparative evaluation of FAST-LIO2, KISS-ICP and LIO-SAM, including reference uncertainty analysis. |
+| [ekf](https://github.com/felipenmartins/NAVION_Project/tree/main/ekf) | Extended Kalman Filter based localisation and sensor fusion. |
+| [lio_sam](https://github.com/felipenmartins/NAVION_Project/tree/main/lio_sam) | LIO-SAM implementation, adaptation and evaluation. |
+| [lidar_comparison](https://github.com/felipenmartins/NAVION_Project/tree/main/lidar_comparison) | Comparative evaluation of FAST-LIO2, KISS-ICP and LIO-SAM, including reference uncertainty analysis. |
 
 ### Extended Kalman Filter
 
@@ -51,26 +51,34 @@ The results demonstrate the potential of LiDAR-inertial odometry for GNSS-indepe
 
 The implementations and evaluation tools make use of several external software frameworks and libraries, including:
 
-- ROS 2
+- ROS 2 Jazzy
 - Gazebo
 - LIO-SAM
-- FAST-LIO2
-- KISS-ICP
+- fast_lio2
+- FAST_LIO_ROS2
+- kiss-icp
 - GTSAM
+- Livox-SDK2
+- livox_ros_driver2
 - Point Cloud Library (PCL)
+- fixposition_driver
 - NumPy
 - Pandas
 - Matplotlib
 
-Software requirements and dependencies vary between the individual research branches.
+Software requirements and dependencies vary between the individual folders.
 
 Third-party software remains subject to its respective licensing terms.
 
 ## Data Availability
 
-Experimental results, processed research data, analysis scripts and supporting materials are available within the respective research branches.
+Experimental results, analysis scripts and supporting materials are available within the respective folders.
 
 A versioned archive of the research materials will be made available through Zenodo to support long-term accessibility and academic citation.
+
+## Authors
+
+Code and data analysis made by the master students Shaun Hogan, Cédric Busman, and Miraç Ince when working on the NAVION project at Hanze University of Applied Sciences.
 
 ## Licensing
 
@@ -90,4 +98,4 @@ Citation metadata is provided in the `CITATION.cff` file.
 
 This research was conducted within the Navion project.
 
-The authors gratefully acknowledge Vector Machines and the project partners for their support and provision of experimental resources.
+The authors gratefully acknowledge [Vector Machines](https://vectormachines.nl/) and the project partners for their support and provision of experimental resources.
