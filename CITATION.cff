@@ -1,7 +1,7 @@
 
 cff-version: 1.2.0
 message: "If you use this software or its associated research data, please cite this repository and the associated research publication."
-title: "Sensor Fusion for Improving Position Accuracy in Agricultural Robotics"
+title: "Towards GNSS-Independent Localization of Agricultural Field Robots: An Experimental Comparison of EKF-Based Sensor Fusion and LiDAR-Inertial Odometry in a Solar Park"
 type: software
 
 authors:
@@ -25,7 +25,7 @@ abstract: >
   experimental data collected in a solar park in Emmen,
   the Netherlands.
 
-repository-code: "https://github.com/Shaun-SSE/Project2"
+repository-code: "https://github.com/felipenmartins/NAVION_Project"
 
 keywords:
   - Sensor fusion
