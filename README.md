@@ -22,9 +22,9 @@ The repository is organised into separate folders corresponding to the three lin
 
 | Folder | Description |
 |---|---|
-| [ekf](https://github.com/felipenmartins/NAVION_Project/ekf) | Extended Kalman Filter based localisation and sensor fusion. |
-| [lio_sam](https://github.com/felipenmartins/NAVION_Project/lio_sam) | LIO-SAM implementation, adaptation and evaluation. |
-| [lidar_comparison](https://github.com/felipenmartins/NAVION_Project/lidar_comparison) | Comparative evaluation of FAST-LIO2, KISS-ICP and LIO-SAM, including reference uncertainty analysis. |
+| [ekf](https://github.com/felipenmartins/NAVION_Project/tree/main/ekf) | Extended Kalman Filter based localisation and sensor fusion. |
+| [lio_sam](https://github.com/felipenmartins/NAVION_Project/tree/main/lio_sam) | LIO-SAM implementation, adaptation and evaluation. |
+| [lidar_comparison](https://github.com/felipenmartins/NAVION_Project/tree/main/lidar_comparison) | Comparative evaluation of FAST-LIO2, KISS-ICP and LIO-SAM, including reference uncertainty analysis. |
 
 ### Extended Kalman Filter
 
